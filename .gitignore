@@ -1,0 +1,36 @@
+# Node / Vite / TypeScript
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+.eslintcache
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test & tooling output
+.vitest/
+playwright-report/
+test-results/
+
+# Local app data exports
+data/*.local.json
+*.local.csv
+
+# Antigravity local state (keep rules, skills, agents; ignore scratch)
+.agents/tmp/
+.agents/cache/

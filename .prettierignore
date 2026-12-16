@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+data
+scripts
+*.md
+src/prototype/roster-manager.html

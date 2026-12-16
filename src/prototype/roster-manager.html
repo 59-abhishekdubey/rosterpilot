@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roster — workforce planning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#09090b;--mut:#f4f4f5;--mfg:#71717a;--bd:#e4e4e7;--pri:#18181b;--prif:#fafafa;--red:#dc2626;--redbg:#fef2f2;--amb:#b45309;--ambbg:#fffbeb;--grn:#15803d;--grnbg:#f0fdf4;--blu:#2563eb;--blubg:#eff6ff;--vio:#7c3aed;--viobg:#f5f3ff;--r:8px}
+html.dark{--bg:#09090b;--fg:#fafafa;--mut:#18181b;--mfg:#a1a1aa;--bd:#27272a;--pri:#fafafa;--prif:#18181b;--redbg:#2a1215;--ambbg:#2a2008;--grnbg:#0c2415;--blubg:#0f1b33;--viobg:#1e1537;--red:#f87171;--amb:#fbbf24;--grn:#4ade80;--blu:#60a5fa;--vio:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--bd);padding:16px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+.logo{font-weight:600;font-size:15px;padding:4px 8px 14px;display:flex;gap:8px;align-items:center}
+.logo b{width:22px;height:22px;border-radius:6px;background:var(--pri);color:var(--prif);display:grid;place-items:center;font-size:12px}
+.nav{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;color:var(--mfg);cursor:pointer;border:0;background:none;font:inherit;text-align:left;width:100%}
+.nav:hover,.nav.on{background:var(--mut);color:var(--fg)}.nav.on{font-weight:500}
+.nav .n{margin-left:auto;font-size:11px;background:var(--redbg);color:var(--red);border-radius:10px;padding:0 6px}
+.sep{font-size:11px;color:var(--mfg);padding:16px 10px 4px;text-transform:uppercase;letter-spacing:.05em}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+main{min-width:0;padding:0 24px 48px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:30;border-bottom:1px solid var(--bd);margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:18px;font-weight:600;margin:0 8px 0 0;letter-spacing:-.01em}
+h3{margin:0 0 4px;font-size:14px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--mut)}.btn.pri{background:var(--pri);color:var(--prif);border-color:var(--pri)}.btn.pri:hover{opacity:.9}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}.btn.ghost{border-color:transparent;background:none}.btn.ghost:hover{background:var(--mut)}.danger{color:var(--red)}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:6px;height:32px;padding:0 10px;max-width:100%}
+textarea{height:64px;padding:8px 10px;width:100%;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bd);outline-offset:1px}
+input[type=checkbox]{height:auto;width:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--mfg)}.pill.er i{background:var(--red)}.pill.ok i{background:var(--grn)}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:1px 7px;border-radius:5px;background:var(--mut);color:var(--mfg)}
+.tag.er{background:var(--redbg);color:var(--red)}.tag.okt{background:var(--grnbg);color:var(--grn)}.tag.wn{background:var(--ambbg);color:var(--amb)}.tag.pf{background:var(--blubg);color:var(--blu)}
+.card{border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card.flush{padding:0;overflow:auto}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:6px;padding:2px;background:var(--mut)}
+.seg button{border:0;background:none;font:inherit;padding:3px 11px;border-radius:4px;cursor:pointer;color:var(--mfg)}
+.seg button.on{background:var(--bg);color:var(--fg);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-weight:500;color:var(--mfg);font-size:12px;padding:8px 12px;border-bottom:1px solid var(--bd)}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:top}.tbl tr:last-child td{border-bottom:0}.tbl .r{text-align:right;white-space:nowrap}
+.chip{display:inline-block;border:1px solid var(--bd);border-radius:5px;padding:0 6px;margin:1px 3px 1px 0;font-size:11.5px;color:var(--mfg)}
+.sub{font-size:11.5px;color:var(--mfg)}
+.gw{border:1px solid var(--bd);border-radius:var(--r);overflow:auto;max-height:calc(100vh - 230px)}
+.g{border-collapse:separate;border-spacing:0}
+.g td,.g th{padding:0;border-bottom:1px solid var(--bd)}
+.g thead th{position:sticky;top:0;background:var(--bg);z-index:3;font-weight:500;font-size:10.5px;color:var(--mfg);text-align:center;padding:4px 0}
+.g .sticky{position:sticky;left:0;background:var(--bg);z-index:2;min-width:210px;max-width:210px;padding:5px 12px;text-align:left;border-right:1px solid var(--bd);font-weight:400}
+.g thead .sticky{z-index:4}
+.g .nm{font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.g .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .wkd{background:rgba(127,127,127,.07)}.dh.hol div:first-child{color:var(--amb)}
+.g .grp td{background:var(--mut);font-weight:600;font-size:11.5px;padding:5px 12px;color:var(--mfg);position:sticky;left:0}
+.c{width:30px;height:26px;margin:2px 1px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;font-weight:500;cursor:pointer;position:relative;user-select:none}
+.c:hover{box-shadow:0 0 0 1px var(--fg)}
+.s-W{color:var(--mfg)}.s-WO{background:var(--mut);color:var(--mfg)}.s-PH{background:var(--ambbg);color:var(--amb)}.s-L{background:var(--blubg);color:var(--blu)}.s-CO{background:var(--viobg);color:var(--vio)}.s-C{background:var(--grnbg);color:var(--grn);box-shadow:inset 0 0 0 1px var(--grn)}.s-x{color:var(--red)}
+.lk::after{content:'';position:absolute;right:2px;top:2px;width:4px;height:4px;border-radius:50%;background:var(--fg)}
+.ok{background:var(--grnbg);color:var(--grn)}.gap{background:var(--redbg);color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.cl{color:var(--mfg);cursor:default}.c i{position:absolute;right:2px;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--grn)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mfg);align-items:center}.legend .c{display:inline-grid;margin:0;cursor:default;width:22px;height:18px;vertical-align:middle;margin-right:4px}.legend .c:hover{box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px}.stat b{font-size:20px;font-weight:600;display:block}.stat span{color:var(--mfg);font-size:12px}
+.banner{border:1px solid var(--bd);background:var(--ambbg);color:var(--amb);border-radius:var(--r);padding:8px 12px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.empty{text-align:center;padding:80px 0;color:var(--mfg)}
+.is{border:1px solid var(--bd);border-left:3px solid var(--mfg);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.is.error{border-left-color:var(--red)}.is.warn{border-left-color:var(--amb)}.is.pref{border-left-color:var(--blu)}
+.is .ih{display:flex;gap:8px;align-items:center;margin-bottom:3px}.is .idt{color:var(--mfg);margin-bottom:6px}
+.dchip{display:inline-block;border:1px solid var(--red);color:var(--red);background:var(--redbg);border-radius:5px;padding:1px 7px;margin:2px 4px 2px 0;font-size:12px;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:100;padding:16px}
+.dlg{background:var(--bg);border:1px solid var(--bd);border-radius:12px;width:520px;max-width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}.dlg.wide{width:680px}
+.dh2{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bd);font-size:14px}
+.x{border:0;background:none;color:var(--mfg);cursor:pointer;font-size:14px}
+.db{padding:16px 18px;overflow:auto;display:flex;flex-direction:column;gap:12px}.df{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--bd)}
+.f label.l{display:block;font-weight:500;margin-bottom:4px;font-size:12px}.f input:not([type=checkbox]),.f select{width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.row7 input{padding:0 4px;text-align:center}
+.chk{display:inline-flex;gap:5px;align-items:center;margin:2px 12px 2px 0;font-size:12.5px}
+.bg{border:1px solid var(--bd);border-radius:6px;padding:6px 10px;margin-bottom:6px}.bgt{font-weight:500;font-size:12px;margin-bottom:2px}
+#pop{position:fixed;z-index:120;background:var(--bg);border:1px solid var(--bd);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;min-width:210px;max-width:300px;display:none}
+.pt{font-weight:600;padding:4px 8px 0}.ps{font-size:11.5px;color:var(--mfg);padding:2px 8px 4px}.ps.ok{color:var(--grn)}
+.pi{display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border:0;background:none;font:inherit;border-radius:5px;cursor:pointer;text-align:left;justify-content:space-between}
+.pi:hover{background:var(--mut)}.pi.on{font-weight:600}.pi .dot{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-2px}
+.fx{border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:10px}.fxh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.cr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--bd)}
+.fxs{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mfg);margin:8px 0 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pri);color:var(--prif);padding:9px 16px;border-radius:8px;z-index:200;display:none;font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;overflow:auto;padding:8px}.sep,.foot,.logo{display:none}.nav{width:auto;white-space:nowrap}main{padding:0 12px 40px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside><div class="logo"><b>R</b>Roster</div><div id="nav" style="display:contents"></div>
+    <div class="foot"><button class="btn sm" data-act="theme">Toggle dark mode</button></div></aside>
+  <main><div class="top" id="top"></div><div id="content"></div></main>
+</div>
+<div id="modal"></div><div id="pop"></div><div id="toast"></div>
+
+<script>
+/* =====================================================================
+   ROSTER MANAGER — single-file app
+   Sections: 1 helpers · 2 sample data · 3 ENGINE (generate / validate /
+   suggest) · 4 views · 5 actions.
+   The ENGINE functions only read/write the plain object S, so they can be
+   moved behind an API (Node / Python) without touching the UI.
+   ===================================================================== */
+const LS='roster-mgr-v1';
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const LBL={W:'Working',WO:'Weekly off',PH:'Public holiday',L:'Leave',CO:'Comp-off'};
+const SHIFTS=['Day','Evening','Night'];
+const ALL7=[0,1,2,3,4,5,6];
+const PRESET={'365':{days:ALL7,phOff:false},daily:{days:ALL7,phOff:true},sunoff:{days:[1,2,3,4,5,6],phOff:true}};
+const pad=n=>String(n).padStart(2,'0');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dowOf=d=>new Date(d+'T00:00:00Z').getUTCDay();
+const fmt=d=>{const t=new Date(d+'T00:00:00Z');return DOW[t.getUTCDay()]+' '+t.getUTCDate()+' '+MON[t.getUTCMonth()]};
+function daysOf(m){const [y,mo]=m.split('-').map(Number);const n=new Date(Date.UTC(y,mo,0)).getUTCDate();return Array.from({length:n},(_,i)=>m+'-'+pad(i+1))}
+function range(a,b){const o=[];let t=new Date(a+'T00:00:00Z');const e=new Date(b+'T00:00:00Z');while(t<=e){o.push(t.toISOString().slice(0,10));t.setUTCDate(t.getUTCDate()+1)}return o}
+function mon(d){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(0,10)}
+const mi=d=>(dowOf(d)+6)%7;
+function weeks(days){const m={};days.forEach(d=>{(m[mon(d)]=m[mon(d)]||[]).push(d)});return Object.values(m)}
+const monLabel=()=>{const [y,m]=S.month.split('-').map(Number);return MONF[m-1]+' '+y};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const incompat=(a,b)=>a!==b&&(a==='Night'||b==='Night');
+function nextId(prefix,arr,w){const m=arr.reduce((x,o)=>Math.max(x,parseInt(o.id.slice(prefix.length))||0),0);return prefix+pad(m+1).padStart(w||2,'0')}
+
+/* ---------- 2. SAMPLE DATA ---------- */
+function sample(){
+  const rnd=mulberry32(11);
+  const N=['Aarav Mehta','Diya Sharma','Rohan Iyer','Priya Nair','Kabir Singh','Ananya Rao','Vihaan Gupta','Ishita Das','Arjun Reddy','Meera Joshi','Sahil Khan','Neha Verma','Aditya Patil','Kavya Menon','Rahul Desai','Sneha Kulkarni','Varun Malhotra','Tanya Bose','Yash Thakur','Pooja Shetty','Manav Chopra','Riya Banerjee','Karan Bhatt','Simran Kaur','Dev Pillai','Aisha Siddiqui','Nikhil Jain','Shruti Agarwal','Omkar Pawar','Tara Fernandes','Harsh Vora','Mitali Sawant','Siddharth Rane','Anjali Kamat'];
+  const BR=['Lumen Skincare','Kaffa Roasters','Threadly','Nomad Footwear','Ayura Herbals','Bloomtide','Pixel Pet','Urban Weave','Zesta Snacks','Orbit Gadgets','Mellow Candles','Veda Organics','Trailmate','Sipwell','Cocoa & Co','Fable Books','Haven Home','Glow Theory','Rustic Roots','Muse Jewels','Kinfolk Tees','Brewline','Nimbus Audio','Saffron Spice','Petal Perfumes','Stride Active','Juno Kids'];
+  const T={month:'2027-01',pods:[],brands:[],processes:[],employees:[],leaves:[],roster:{},locked:{},covers:[],status:'Draft',dirty:false,
+    holidays:[{date:'2026-11-08',name:'Diwali'},{date:'2026-12-25',name:'Christmas'},{date:'2027-01-01',name:"New Year's Day"},{date:'2027-01-26',name:'Republic Day'}],
+    settings:{maxLoad:4,maxConsecutive:6,crossPod:true}};
+  ['Atlas','Beacon','Comet','Delta'].forEach((n,i)=>T.pods.push({id:'POD'+(i+1),name:n,lead:null}));
+  let ei=0,pi=0,bi=0;
+  const newEmp=pod=>{const e={id:'E'+pad(++ei),name:N[ei-1],pod,weeklyOffs:1,prefOff:rnd()<.4?[[0,6,6,3,2][Math.floor(rnd()*5)]]:[],assign:[]};T.employees.push(e);return e};
+  const newBrand=pod=>{const b={id:'B'+pad(++bi),name:BR[bi-1],pod};T.brands.push(b);return b};
+  const newProc=(b,t,c,min,ex)=>{const p=Object.assign({id:'P'+pad(++pi),brandId:b.id,name:t,cal:JSON.parse(JSON.stringify(PRESET[c])),minStaff:min,dayMin:{},dateMin:{},shift:'Day'},ex||{});T.processes.push(p);return p};
+  // multi-employee brands: [process, calendar, min, extras, [employee idx]]
+  const multi=[
+    {n:3,p:[['CS','365',2,{dayMin:{0:1}},[0,1,2]],['ACC','daily',1,{},[1]],['NDR','sunoff',1,{},[2]]]},
+    {n:2,p:[['CS','365',1,{shift:'Evening',dateMin:{'2027-01-14':2}},[0,1]],['ACC','daily',1,{},[1]]]},
+    {n:3,p:[['CS','365',1,{},[0]],['ACC','daily',1,{},[1]],['NDR','sunoff',1,{shift:'Evening'},[2]]]},
+    {n:2,p:[['CS','daily',1,{},[0]],['Retention','sunoff',1,{shift:'Night'},[1]]]},
+    {n:2,p:[['CS','365',2,{dayMin:{0:1,6:1}},[0,1]],['NDR','daily',1,{},[0]]]}
+  ];
+  multi.forEach((m,i)=>{const pod='POD'+(i%4+1),b=newBrand(pod),es=Array.from({length:m.n},()=>newEmp(pod));
+    m.p.forEach(x=>{const p=newProc(b,x[0],x[1],x[2],x[3]);x[4].forEach(w=>es[w].assign.push(p.id))})});
+  const SP=[[['CS','365']],[['CS','daily'],['ACC','daily']],[['CS','daily'],['NDR','sunoff']],[['CS','365'],['ACC','daily'],['NDR','daily']],[['Retention','sunoff'],['CS','sunoff']],[['CS','365'],['Retention','daily']],[['ACC','daily']]];
+  for(let k=0;k<22;k++){const pod='POD'+(k%4+1),e=newEmp(pod),b=newBrand(pod);
+    SP[k%7].forEach(x=>{const p=newProc(b,x[0],x[1],1);e.assign.push(p.id)});
+    if(k<4)T.pods[k].lead=e.id}
+  [['E14','2027-01-11','2027-01-12','L'],['E20','2027-01-20','2027-01-20','L'],['E06','2027-01-08','2027-01-08','CO'],['E27','2027-01-22','2027-01-22','CO'],['E03','2027-01-27','2027-01-28','L'],['E31','2027-01-04','2027-01-05','L']]
+    .forEach(l=>range(l[1],l[2]).forEach(d=>T.leaves.push({e:l[0],d,type:l[3]})));
+  return T;
+}
+
+/* ---------- state ---------- */
+let S=null,X={},ISS=[];
+const UI={view:'roster',scope:'company',sid:null,sev:'all',q:'',impact:null,covPod:'all',gapsOnly:false};
+function load(){try{const j=localStorage.getItem(LS);if(j)return JSON.parse(j)}catch(e){}return null}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function reindex(){
+  X={emp:{},proc:{},brand:{},pod:{},procEmps:{},empProcs:{},cov:{},covE:{},leave:{}};
+  S.pods.forEach(p=>X.pod[p.id]=p);S.brands.forEach(b=>X.brand[b.id]=b);
+  S.processes.forEach(p=>{X.proc[p.id]=p;X.procEmps[p.id]=[]});
+  S.employees.forEach(e=>{X.emp[e.id]=e;X.empProcs[e.id]=[];e.assign.forEach(pid=>{if(X.proc[pid]){X.procEmps[pid].push(e);X.empProcs[e.id].push(X.proc[pid])}})});
+  S.leaves.forEach(l=>X.leave[l.e+'|'+l.d]=l.type);
+  rebuildCov();
+}
+function rebuildCov(){X.cov={};X.covE={};S.covers.forEach(c=>{(X.cov[c.p+'|'+c.d]=X.cov[c.p+'|'+c.d]||[]).push(c);(X.covE[c.e+'|'+c.d]=X.covE[c.e+'|'+c.d]||[]).push(c)})}
+
+/* ---------- 3. ENGINE ---------- */
+const hol=d=>S.holidays.find(h=>h.date===d);
+const isHol=d=>!!hol(d);
+const st=(e,d)=>S.roster[e+'|'+d]||'';
+const operates=(p,d)=>p.cal.days.includes(dowOf(d))&&!(p.cal.phOff&&isHol(d));
+function req(p,d){if(!operates(p,d))return 0;if(p.dateMin&&p.dateMin[d]!=null)return +p.dateMin[d];const w=dowOf(d);if(p.dayMin&&p.dayMin[w]!=null&&p.dayMin[w]!=='')return +p.dayMin[w];return +p.minStaff}
+function workers(p,d){const own=X.procEmps[p.id].filter(e=>st(e.id,d)==='W');const cv=(X.cov[p.id+'|'+d]||[]).filter(c=>st(c.e,d)==='W'&&!own.some(o=>o.id===c.e)).map(c=>X.emp[c.e]).filter(Boolean);return {own,cv,n:own.length+cv.length}}
+const hasWork=(e,d)=>X.empProcs[e.id].some(p=>operates(p,d));
+const loadOf=(e,d)=>X.empProcs[e.id].filter(p=>operates(p,d)).length+(X.covE[e.id+'|'+d]||[]).length;
+const autoStatus=(e,d)=>hasWork(e,d)?'W':(isHol(d)?'PH':'WO');
+function calLabel(p){const c=p.cal;if(c.days.length===7)return c.phOff?'Daily · PH off':'365 days';if(c.days.length===6&&!c.days.includes(0))return c.phOff?'Sun & PH off':'Sun off';return c.days.map(i=>DOW[i][0]+DOW[i][1]).join(' ')+(c.phOff?' · PH off':'')}
+function gapSet(){const s=new Set();for(const p of S.processes)for(const d of daysOf(S.month)){const r=req(p,d);if(r&&workers(p,d).n<r)s.add(p.id+'|'+d)}return s}
+const gapNow=(pid,d)=>{const p=X.proc[pid];return !!p&&req(p,d)>workers(p,d).n};
+const hasRoster=()=>{const d0=daysOf(S.month)[0];return S.employees.length>0&&S.employees.some(e=>S.roster[e.id+'|'+d0]!==undefined)};
+
+function offScore(e,d,prev){
+  let s=0;
+  for(const p of X.empProcs[e.id]){if(!operates(p,d))continue;const r=req(p,d);const after=X.procEmps[p.id].filter(o=>o.id!==e.id&&st(o.id,d)==='W').length;s+=Math.max(0,r-after)*100-(after-r)*3}
+  if(e.prefOff.includes(dowOf(d)))s-=25;
+  s+=S.employees.filter(o=>o.pod===e.pod&&o.id!==e.id&&st(o.id,d)==='WO').length*4;
+  if(prev!=null){const df=mi(d)-prev;if(df<=0)s-=(df===0?12:df===-1?6:3);else s+=df*14}
+  return s;
+}
+function candidates(p,d){
+  const b=X.brand[p.brandId],out=[];
+  for(const e of S.employees){
+    if(X.procEmps[p.id].includes(e)||st(e.id,d)!=='W')continue;
+    if((X.cov[p.id+'|'+d]||[]).some(c=>c.e===e.id))continue;
+    if(!S.settings.crossPod&&e.pod!==b.pod)continue;
+    const load=loadOf(e,d);
+    const sh=X.empProcs[e.id].filter(q=>operates(q,d)).map(q=>q.shift).concat((X.covE[e.id+'|'+d]||[]).map(c=>X.proc[c.p]?X.proc[c.p].shift:'Day'));
+    const comp=!sh.some(s=>incompat(s,p.shift));
+    const sameBrand=X.empProcs[e.id].some(q=>q.brandId===p.brandId);
+    const why=[];if(load>=S.settings.maxLoad)why.push('at max load ('+load+')');if(!comp)why.push('shift clash');
+    out.push({e,load,ok:!why.length,why,sameBrand,samePod:e.pod===b.pod,score:(sameBrand?-50:0)+(e.pod===b.pod?-30:0)+load*10+(why.length?1000:0)});
+  }
+  return out.sort((a,b)=>a.score-b.score||a.e.name.localeCompare(b.e.name));
+}
+function resolveCovers(dates,clear){
+  if(clear!==false){const ds=new Set(dates);S.covers=S.covers.filter(c=>c.manual||!ds.has(c.d))}
+  rebuildCov();
+  for(const d of dates){
+    const gaps=[];
+    for(const p of S.processes){const r=req(p,d);if(!r)continue;const n=workers(p,d).n;if(n<r)gaps.push({p,miss:r-n})}
+    gaps.sort((a,b)=>b.miss-a.miss);
+    for(const g of gaps)for(let i=0;i<g.miss;i++){const c=candidates(g.p,d).find(x=>x.ok);if(!c)break;S.covers.push({e:c.e.id,d,p:g.p.id,auto:true});rebuildCov()}
+  }
+}
+function generate(){
+  reindex();
+  const days=daysOf(S.month),ds=new Set(days);
+  S.covers=S.covers.filter(c=>!ds.has(c.d)||c.manual);rebuildCov();
+  for(const e of S.employees)for(const d of days){
+    const k=e.id+'|'+d;
+    if(X.leave[k]){S.roster[k]=X.leave[k];continue}
+    if(S.locked[k]&&S.roster[k]!==undefined)continue;
+    S.roster[k]=autoStatus(e,d);
+  }
+  const prevOff={};
+  const order=[...S.employees].sort((a,b)=>a.id.localeCompare(b.id));
+  for(const wk of weeks(days)){
+    for(const e of order){
+      const quota=Math.round(wk.length*e.weeklyOffs/7);
+      const have=wk.filter(d=>S.roster[e.id+'|'+d]==='WO').length;
+      for(let i=have;i<quota;i++){
+        let best=null;
+        for(const d of wk){const k=e.id+'|'+d;if(S.roster[k]!=='W'||S.locked[k])continue;const sc=offScore(e,d,prevOff[e.id]);if(!best||sc<best.sc)best={d,sc}}
+        if(best)S.roster[e.id+'|'+best.d]='WO';
+      }
+      const last=wk.filter(d=>S.roster[e.id+'|'+d]==='WO').pop();
+      if(last)prevOff[e.id]=mi(last);
+    }
+  }
+  resolveCovers(days,true);
+  S.status='Draft';S.dirty=false;S.generatedAt=new Date().toISOString();
+  reindex();
+}
+function validate(){
+  const I=[],days=daysOf(S.month),max=S.settings.maxConsecutive,add=o=>I.push(o);
+  for(const p of S.processes){
+    const b=X.brand[p.brandId],emps=X.procEmps[p.id],mx=Math.max(0,...days.map(d=>req(p,d)));
+    if(!emps.length)add({sev:'error',cat:'Allocation',title:b.name+' · '+p.name+' has no employee assigned',detail:'Nobody is allocated to this process, so every operating day is uncovered.',proc:p.id});
+    else if(emps.length<mx)add({sev:'error',cat:'Allocation',title:b.name+' · '+p.name+': understaffed by design',detail:'Needs up to '+mx+' people on a day but only '+emps.length+' assigned.',proc:p.id});
+    const gd=[],cd=[];
+    for(const d of days){const r=req(p,d);if(!r)continue;const w=workers(p,d);
+      if(w.n<r)gd.push({d,have:w.n,need:r,off:emps.filter(e=>st(e.id,d)!=='W').map(e=>e.name+' ('+(LBL[st(e.id,d)]||'unplanned')+')')});
+      else if(w.cv.length)cd.push(d)}
+    if(gd.length)add({sev:'error',cat:'Coverage',title:b.name+' · '+p.name+': coverage gap on '+gd.length+' day'+(gd.length>1?'s':''),detail:'Required staffing is not met. Mandatory client coverage outranks weekly-off preferences.',proc:p.id,gaps:gd});
+    if(cd.length)add({sev:'info',cat:'Backup',title:b.name+' · '+p.name+': backup cover used on '+cd.length+' day'+(cd.length>1?'s':''),detail:'Assigned staff are off; pod-mates are covering. Review for fairness.',proc:p.id});
+  }
+  for(const e of S.employees){
+    const sh=[...new Set(X.empProcs[e.id].map(p=>p.shift))];
+    if(sh.some(a=>sh.some(b=>incompat(a,b))))add({sev:'error',cat:'Shift',title:e.name+': incompatible shifts',detail:'Allocated processes span '+sh.join(' + ')+' shifts, which cannot be worked by one person.',emp:e.id});
+    if(!e.assign.length)add({sev:'warn',cat:'Allocation',title:e.name+' has no allocation',detail:'Employee is not assigned to any brand or process.',emp:e.id});
+    let run=0,start=null,lead=true;const partial=mi(days[0])!==0;
+    for(const d of days){if(st(e.id,d)==='W'){if(!run)start=d;run++;if(run===max+1&&!(lead&&partial&&start===days[0]))add({sev:'warn',cat:'Rule',title:e.name+': more than '+max+' consecutive working days',detail:'Streak starting '+fmt(start)+'.',emp:e.id})}else{run=0;lead=false}}
+    let prefBad=[];
+    for(const wk of weeks(days)){
+      const quota=Math.round(wk.length*e.weeklyOffs/7),offs=wk.filter(d=>st(e.id,d)==='WO').length,lv=wk.filter(d=>st(e.id,d)==='L'||st(e.id,d)==='CO').length;
+      if(offs<quota&&!lv)add({sev:'warn',cat:'Rule',title:e.name+': weekly off missing',detail:'Week of '+fmt(wk[0])+' has '+offs+' of '+quota+' required weekly off(s).',emp:e.id});
+      if(e.prefOff.length)wk.forEach(d=>{if(st(e.id,d)==='WO'&&hasWork(e,d)&&!e.prefOff.includes(dowOf(d)))prefBad.push(fmt(d))});
+    }
+    if(prefBad.length)add({sev:'pref',cat:'Preference',title:e.name+': '+prefBad.length+' weekly off'+(prefBad.length>1?'s':'')+' not on preferred day',detail:'Preferred: '+e.prefOff.map(i=>DOW[i]).join(', ')+'. Given: '+prefBad.join(', ')+'.',emp:e.id});
+  }
+  for(const c of S.covers){
+    if(!days.includes(c.d))continue;const e=X.emp[c.e],p=X.proc[c.p];if(!e||!p)continue;const b=X.brand[p.brandId];
+    if(st(c.e,c.d)!=='W')add({sev:'error',cat:'Cover',title:'Broken cover: '+e.name+' on '+fmt(c.d),detail:'Assigned to cover '+b.name+' · '+p.name+' but is not working that day.',emp:c.e,proc:c.p});
+    else if(loadOf(e,c.d)>S.settings.maxLoad)add({sev:'warn',cat:'Workload',title:e.name+': overloaded on '+fmt(c.d),detail:'Handling '+loadOf(e,c.d)+' processes (limit '+S.settings.maxLoad+').',emp:c.e});
+  }
+  const rank={error:0,warn:1,pref:2,info:3};
+  return I.sort((a,b)=>rank[a.sev]-rank[b.sev]);
+}
+function gapsFor(e,dates){let n=0;for(const dd of dates)for(const q of X.empProcs[e.id]){const r=req(q,dd);if(r)n+=Math.max(0,r-workers(q,dd).n)}return n}
+function swapOptions(p,d){
+  const out=[],wk=daysOf(S.month).filter(x=>mon(x)===mon(d));
+  for(const e of X.procEmps[p.id]){
+    if(st(e.id,d)!=='WO')continue;
+    for(const d2 of wk){
+      if(d2===d||st(e.id,d2)!=='W'||(X.covE[e.id+'|'+d2]||[]).length||!hasWork(e,d2))continue;
+      const bef=gapsFor(e,[d,d2]);
+      S.roster[e.id+'|'+d]='W';S.roster[e.id+'|'+d2]='WO';
+      const aft=gapsFor(e,[d,d2]);
+      S.roster[e.id+'|'+d]='WO';S.roster[e.id+'|'+d2]='W';
+      if(aft<bef)out.push({e,from:d,to:d2,bef,aft});
+    }
+  }
+  return out.sort((a,b)=>a.aft-b.aft);
+}
+
+/* ---------- 4. VIEWS ---------- */
+const NAV=[['roster','Roster'],['coverage','Coverage'],['issues','Issues'],['changes','Handle changes'],0,['employees','Employees'],['brands','Brands & processes'],['pods','Pods'],['calendar','Holidays & leaves'],['settings','Settings & logic']];
+const TITLES={roster:'Roster',coverage:'Coverage matrix',issues:'Validation',changes:'Handle changes',employees:'Employees',brands:'Brands & processes',pods:'Pods',calendar:'Holidays & leaves',settings:'Settings & logic'};
+function render(){
+  reindex();ISS=validate();
+  const gw=$('#gw'),keep=gw&&UI.lv===UI.view+UI.scope?[gw.scrollLeft,gw.scrollTop]:null;
+  const errs=ISS.filter(i=>i.sev==='error').length;
+  $('#nav').innerHTML=NAV.map(n=>n?`<button class="nav ${UI.view===n[0]?'on':''}" data-act="nav" data-v="${n[0]}">${n[1]}${n[0]==='issues'&&errs?`<span class="n">${errs}</span>`:''}</button>`:'<div class="sep">Configure</div>').join('');
+  const warns=ISS.filter(i=>i.sev==='warn').length;
+  $('#top').innerHTML=`<h1>${TITLES[UI.view]}</h1><input type="month" id="mon" value="${S.month}">
+    <span class="pill ${S.status==='Published'?'ok':''}"><i></i>${S.status}</span>
+    <span class="pill ${errs?'er':'ok'}" style="cursor:pointer" data-act="nav" data-v="issues"><i></i>${errs} mandatory · ${warns} rules</span><span class="sp"></span>
+    <button class="btn" data-act="csv">Export CSV</button><button class="btn" data-act="publish">Publish</button><button class="btn pri" data-act="gen">Generate roster</button>`;
+  const V={roster:viewRoster,coverage:viewCoverage,issues:viewIssues,changes:viewChanges,employees:viewEmployees,brands:viewBrands,pods:viewPods,calendar:viewCalendar,settings:viewSettings}[UI.view];
+  $('#content').innerHTML=V();
+  UI.lv=UI.view+UI.scope;
+  const g2=$('#gw');if(keep&&g2){g2.scrollLeft=keep[0];g2.scrollTop=keep[1]}
+  save();
+}
+function dayTh(d){const w=dowOf(d),h=hol(d);return `<th class="dh ${w===0||w===6?'wkd':''} ${h?'hol':''}" title="${fmt(d)}${h?' · '+esc(h.name):''}"><div>${+d.slice(8)}</div><div>${DOW[w][0]}</div></th>`}
+const wkc=d=>{const w=dowOf(d);return w===0||w===6?'wkd':''};
+function cell(e,d){
+  const k=e.id+'|'+d,s=st(e.id,d),cv=X.covE[k]||[];let cls='s-'+(s||'x'),tx=s||'·',tip=LBL[s]||'Unplanned';
+  if(s==='W'&&cv.length){cls='s-C';tx='C';tip='Covering '+cv.map(c=>{const p=X.proc[c.p];return p?X.brand[p.brandId].name+' · '+p.name:''}).join(', ')}
+  return `<td class="${wkc(d)}"><div class="c ${cls} ${S.locked[k]?'lk':''}" data-act="cell" data-e="${e.id}" data-d="${d}" title="${esc(tip)}">${tx}</div></td>`;
+}
+function empRow(e){
+  const procs=X.empProcs[e.id].map(p=>X.brand[p.brandId].name.split(' ')[0]+' '+p.name).join(', ')||'No allocation';
+  return `<tr><th class="sticky"><div class="nm" data-act="empScope" data-id="${e.id}">${esc(e.name)}${X.pod[e.pod]&&X.pod[e.pod].lead===e.id?' ★':''}</div><div class="sub">${esc(X.pod[e.pod]?X.pod[e.pod].name:'')} · ${esc(procs)}</div></th>${daysOf(S.month).map(d=>cell(e,d)).join('')}</tr>`;
+}
+function covRow(p,days){
+  const b=X.brand[p.brandId];
+  return `<tr><th class="sticky"><div class="nm">${esc(b.name)} · ${esc(p.name)}</div><div class="sub">${calLabel(p)} · min ${p.minStaff} · ${p.shift}</div></th>${days.map(d=>{const r=req(p,d);if(!r)return `<td class="${wkc(d)}"><div class="c cl">–</div></td>`;const w=workers(p,d),gap=w.n<r;return `<td class="${wkc(d)}"><div class="c ${gap?'gap':'ok'}" data-act="covcell" data-p="${p.id}" data-d="${d}">${w.n}/${r}${w.cv.length&&!gap?'<i></i>':''}</div></td>`}).join('')}</tr>`;
+}
+function grid(days,top,body){return `<div class="gw" id="gw"><table class="g"><thead><tr><th class="sticky"></th>${days.map(dayTh).join('')}</tr></thead><tbody>${top}${body}</tbody></table></div>`}
+const legend=()=>`<div class="legend"><span><span class="c s-W">W</span>Working</span><span><span class="c s-WO">WO</span>Weekly off</span><span><span class="c s-PH">PH</span>Holiday off</span><span><span class="c s-L">L</span>Leave</span><span><span class="c s-CO">CO</span>Comp-off</span><span><span class="c s-C">C</span>Backup cover</span><span><span class="c gap">0/1</span>Gap</span><span>● manual edit</span></div>`;
+function involved(procs){const ids=new Set();procs.forEach(p=>{X.procEmps[p.id].forEach(e=>ids.add(e.id));S.covers.forEach(c=>{if(c.p===p.id&&c.d.startsWith(S.month))ids.add(c.e)})});return S.employees.filter(e=>ids.has(e.id))}
+
+function viewRoster(){
+  const days=daysOf(S.month);
+  if(!hasRoster())return `<div class="empty"><h3>No roster for ${monLabel()}</h3><p>Generate a draft from your brands, rules, leaves and holidays.</p><button class="btn pri" data-act="gen">Generate roster</button></div>`;
+  const sc=UI.scope;
+  const O={company:[],pod:S.pods.map(p=>[p.id,p.name]),brand:S.brands.map(b=>[b.id,b.name]),process:S.processes.map(p=>[p.id,X.brand[p.brandId].name+' · '+p.name]),employee:S.employees.map(e=>[e.id,e.name])}[sc];
+  if(sc!=='company'&&!O.some(o=>o[0]===UI.sid))UI.sid=O[0]&&O[0][0];
+  let procs=[],emps=[];
+  if(sc==='company')emps=S.employees;
+  else if(sc==='pod'){procs=S.processes.filter(p=>X.brand[p.brandId].pod===UI.sid);emps=S.employees.filter(e=>e.pod===UI.sid)}
+  else if(sc==='brand'){procs=S.processes.filter(p=>p.brandId===UI.sid);emps=involved(procs)}
+  else if(sc==='process'){procs=[X.proc[UI.sid]];emps=involved(procs)}
+  else emps=[X.emp[UI.sid]];
+  let top='',body='';
+  if(sc==='company'){
+    const gaps=days.map(d=>S.processes.filter(p=>gapNow(p.id,d)).length),wk=days.map(d=>S.employees.filter(e=>st(e.id,d)==='W').length);
+    top=`<tr><th class="sticky"><div class="nm">Coverage gaps</div><div class="sub">processes below minimum</div></th>${days.map((d,i)=>`<td class="${wkc(d)}"><div class="c ${gaps[i]?'gap':'ok'}" style="cursor:default">${gaps[i]||'✓'}</div></td>`).join('')}</tr><tr><th class="sticky"><div class="nm">Working</div><div class="sub">headcount on shift</div></th>${days.map((d,i)=>`<td class="${wkc(d)}"><div class="c s-W" style="cursor:default">${wk[i]}</div></td>`).join('')}</tr>`;
+    body=S.pods.map(pd=>`<tr class="grp"><td colspan="${days.length+1}">${esc(pd.name)} pod · lead ${esc(X.emp[pd.lead]?X.emp[pd.lead].name:'—')}</td></tr>`+S.employees.filter(e=>e.pod===pd.id).map(empRow).join('')).join('');
+  }else{
+    top=procs.map(p=>covRow(p,days)).join('');
+    body=emps.map(empRow).join('');
+  }
+  const seg=['company','pod','brand','process','employee'].map(s=>`<button class="${sc===s?'on':''}" data-act="scope" data-v="${s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('');
+  let h=S.dirty?`<div class="banner">Configuration changed since the last generation. Your manual edits are kept on regenerate. <button class="btn sm" data-act="gen">Regenerate</button></div>`:'';
+  h+=`<div class="bar"><div class="seg">${seg}</div>${sc!=='company'?`<select id="sid">${O.map(o=>`<option value="${o[0]}" ${o[0]===UI.sid?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:''}<span class="sp"></span>${legend()}</div>`;
+  if(sc==='employee'&&emps[0])h+=empDetail(emps[0],days);
+  h+=grid(days,top,body);
+  return h;
+}
+function empDetail(e,days){
+  const c={W:0,WO:0,PH:0,L:0,CO:0};days.forEach(d=>{const s=st(e.id,d);if(c[s]!=null)c[s]++});
+  const phw=days.filter(d=>isHol(d)&&st(e.id,d)==='W').length;
+  const covs=S.covers.filter(x=>x.e===e.id&&days.includes(x.d)).sort((a,b)=>a.d.localeCompare(b.d));
+  const stat=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+  return `<div class="stats">${stat(c.W,'Working days')}${stat(c.WO,'Weekly offs')}${stat(c.PH,'Public holidays off')}${stat(c.L,'Leave days')}${stat(c.CO,'Comp-offs taken')}${stat(phw,'PH worked (comp-off credit)')}</div>
+  <div class="card"><h3>${esc(e.name)} <span class="sub">· ${esc(X.pod[e.pod]?X.pod[e.pod].name:'')} pod · ${e.weeklyOffs} weekly off/wk${e.prefOff.length?' · prefers '+e.prefOff.map(i=>DOW[i]).join(', '):''}</span></h3>
+  <div>${X.empProcs[e.id].map(p=>`<span class="chip">${esc(X.brand[p.brandId].name)} · ${esc(p.name)} · ${calLabel(p)}</span>`).join('')||'<span class="sub">No allocation</span>'}</div>
+  ${covs.length?`<div class="sub" style="margin-top:8px">Backup cover: ${covs.map(x=>{const p=X.proc[x.p];return fmt(x.d)+' → '+esc(p?X.brand[p.brandId].name+' '+p.name:'?')}).join(' · ')}</div>`:''}</div>`;
+}
+function viewCoverage(){
+  const days=daysOf(S.month);if(!hasRoster())return `<div class="empty"><h3>No roster yet</h3><button class="btn pri" data-act="gen">Generate roster</button></div>`;
+  let ps=S.processes.slice().sort((a,b)=>X.brand[a.brandId].name.localeCompare(X.brand[b.brandId].name));
+  if(UI.covPod!=='all')ps=ps.filter(p=>X.brand[p.brandId].pod===UI.covPod);
+  if(UI.gapsOnly)ps=ps.filter(p=>days.some(d=>gapNow(p.id,d)));
+  const tot=days.map(d=>ps.filter(p=>gapNow(p.id,d)).length);
+  const top=`<tr><th class="sticky"><div class="nm">Gaps</div><div class="sub">${ps.length} processes shown</div></th>${days.map((d,i)=>`<td class="${wkc(d)}"><div class="c ${tot[i]?'gap':'ok'}" style="cursor:default">${tot[i]||'✓'}</div></td>`).join('')}</tr>`;
+  return `<div class="bar"><select id="covpod"><option value="all">All pods</option>${S.pods.map(p=>`<option value="${p.id}" ${UI.covPod===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="gapsonly" ${UI.gapsOnly?'checked':''}> Only processes with gaps</label><span class="sp"></span><div class="legend"><span><span class="c ok">2/2</span>Met</span><span><span class="c ok" style="position:relative">1/1<i></i></span>Met with backup</span><span><span class="c gap">0/1</span>Gap</span><span><span class="c cl">–</span>Closed</span></div></div>`+grid(days,top,ps.map(p=>covRow(p,days)).join(''));
+}
+function viewIssues(){
+  const f=UI.sev,cnt=s=>ISS.filter(i=>i.sev===s).length;
+  const list=ISS.filter(i=>f==='all'||i.sev===f);
+  const SV={error:['Mandatory','er'],warn:['Rule','wn'],pref:['Preference','pf'],info:['Info','']};
+  const chips=[['all','All '+ISS.length],['error','Mandatory '+cnt('error')],['warn','Rules '+cnt('warn')],['pref','Preferences '+cnt('pref')],['info','Info '+cnt('info')]].map(c=>`<button class="${f===c[0]?'on':''}" data-act="sev" data-v="${c[0]}">${c[1]}</button>`).join('');
+  return `<div class="bar"><div class="seg">${chips}</div><span class="sp"></span><button class="btn" data-act="autoFix">Auto-fill gaps with backups</button></div>
+  <p class="sub" style="margin-top:-4px">Mandatory constraints (client coverage, allocation, shift clashes) always outrank rules (weekly-off quota, consecutive days) and preferences (preferred off days).</p>
+  ${list.map(i=>`<div class="is ${i.sev}"><div class="ih"><span class="tag ${SV[i.sev][1]}">${SV[i.sev][0]} · ${i.cat}</span><b>${esc(i.title)}</b></div><div class="idt">${esc(i.detail)}</div>
+  ${i.gaps?`<div>${i.gaps.map(g=>`<span class="dchip" data-act="fix" data-p="${i.proc}" data-d="${g.d}" title="${esc(g.off.join(', '))}">${fmt(g.d)} · ${g.have}/${g.need}</span>`).join('')}</div><div class="sub">Click a date to see resolutions.</div>`:''}
+  <div style="margin-top:6px">${i.proc?`<button class="btn sm" data-act="goProc" data-id="${i.proc}">View process</button>`:''} ${i.emp?`<button class="btn sm" data-act="empScope" data-id="${i.emp}">View employee</button>`:''}</div></div>`).join('')||'<div class="empty">Nothing here.</div>'}`;
+}
+function fixHtml(pid,d){
+  const p=X.proc[pid],b=X.brand[p.brandId],r=req(p,d),w=workers(p,d),gap=w.n<r;
+  const off=X.procEmps[pid].filter(e=>st(e.id,d)!=='W');
+  let h=`<div class="fx"><div class="fxh"><b>${esc(b.name)} · ${esc(p.name)}</b><span>${fmt(d)}</span><span class="tag ${gap?'er':'okt'}">${w.n}/${r} working</span></div>
+  <div class="sub">${X.procEmps[pid].length} assigned${off.length?' · unavailable: '+off.map(e=>esc(e.name)+' ('+(LBL[st(e.id,d)]||'unplanned')+')').join(', '):''}${X.procEmps[pid].length>1&&gap?' · remaining staff cannot maintain coverage alone':''}</div>`;
+  if(!gap)return h+`<div class="ps ok">Requirement met.</div></div>`;
+  const cs=candidates(p,d).slice(0,4),sw=swapOptions(p,d).slice(0,3);
+  if(cs.length){h+='<div class="fxs">Backup cover</div>'+cs.map(c=>`<div class="cr"><span><b>${esc(c.e.name)}</b> <span class="sub">${esc(X.pod[c.e.pod].name)} · load ${c.load}${c.sameBrand?' · same brand':c.samePod?' · same pod':' · other pod'}</span></span>${c.ok?`<button class="btn sm pri" data-act="applyCover" data-e="${c.e.id}" data-p="${pid}" data-d="${d}">Assign</button>`:`<span><span class="tag wn">${c.why.join(', ')}</span> <button class="btn sm" data-act="applyCover" data-e="${c.e.id}" data-p="${pid}" data-d="${d}">Override</button></span>`}</div>`).join('')}
+  if(sw.length){h+='<div class="fxs">Swap weekly off</div>'+sw.map(s=>`<div class="cr"><span>Move <b>${esc(s.e.name)}</b>'s off from ${fmt(s.from)} to ${fmt(s.to)} <span class="sub">(gaps ${s.bef} → ${s.aft})</span></span><button class="btn sm" data-act="applySwap" data-e="${s.e.id}" data-from="${s.from}" data-to="${s.to}">Apply</button></div>`).join('')}
+  if(!cs.length&&!sw.length)h+='<div class="cr"><span class="sub">No automatic resolution. Options: allocate another employee to this process, lower the minimum for this day, or move leave. Flagged for the operations manager.</span></div>';
+  return h+'</div>';
+}
+function viewChanges(){
+  const im=UI.impact;let panel='';
+  if(im){
+    const still=im.newGaps.filter(k=>{const a=k.split('|');return gapNow(a[0],a[1])});
+    panel=`<div class="card"><div class="fxh"><h3 style="margin:0">Impact: ${esc(im.title)}</h3><span class="tag ${still.length?'er':'okt'}">${im.newGaps.length} gap${im.newGaps.length===1?'':'s'} introduced · ${im.newGaps.length-still.length} resolved</span><span class="sp"></span><button class="btn sm" data-act="undoChange">Undo change</button>${still.length?'<button class="btn sm pri" data-act="autoResolveImpact">Auto-resolve all</button>':''}</div>
+    ${still.length?still.slice(0,12).map(k=>{const a=k.split('|');return fixHtml(a[0],a[1])}).join('')+(still.length>12?`<div class="sub">+ ${still.length-12} more in Issues</div>`:''):'<div class="ps ok" style="padding:8px 0">All coverage requirements are met. Remaining staff or backups absorb this change.</div>'}</div>`;
+  }
+  const eo=S.employees.map(e=>`<option value="${e.id}">${esc(e.name)} — ${esc(X.pod[e.pod]?X.pod[e.pod].name:'')}</option>`).join('');
+  const po=S.processes.map(p=>`<option value="${p.id}">${esc(X.brand[p.brandId].name)} · ${esc(p.name)}</option>`).join('');
+  const d0=S.month+'-10';
+  return `<p class="sub" style="margin-top:0">Apply a change to the generated roster without rebuilding it. The engine flags the coverage gaps it creates (across all brands the person handles) and proposes fixes.</p>
+  <div class="cols"><div class="card"><h3>Employee becomes unavailable</h3><div class="f"><label class="l">Employee</label><select id="cl-e">${eo}</select></div><div class="row2" style="margin-top:8px"><div class="f"><label class="l">From</label><input type="date" id="cl-from" value="${d0}"></div><div class="f"><label class="l">To</label><input type="date" id="cl-to" value="${d0}"></div></div><div class="f" style="margin:8px 0"><label class="l">Type</label><select id="cl-t"><option value="L">Leave</option><option value="CO">Comp-off</option></select></div><button class="btn pri" data-act="chgLeave">Apply &amp; analyse</button></div>
+  <div class="card"><h3>New brand requirement</h3><div class="f"><label class="l">Process</label><select id="cr-p">${po}</select></div><div class="row2" style="margin-top:8px"><div class="f"><label class="l">From</label><input type="date" id="cr-from" value="${d0}"></div><div class="f"><label class="l">To</label><input type="date" id="cr-to" value="${d0}"></div></div><div class="f" style="margin:8px 0"><label class="l">Minimum staff on these dates</label><input type="number" id="cr-n" min="0" value="2"></div><button class="btn pri" data-act="chgReq">Apply &amp; analyse</button></div></div>${panel}`;
+}
+function allocChips(e){const g={};X.empProcs[e.id].forEach(p=>{(g[p.brandId]=g[p.brandId]||[]).push(p.name)});return Object.keys(g).map(b=>`<span class="chip">${esc(X.brand[b].name)}: ${g[b].join(', ')}</span>`).join('')||'<span class="sub">—</span>'}
+function viewEmployees(){
+  const q=UI.q.toLowerCase(),list=S.employees.filter(e=>!q||e.name.toLowerCase().includes(q)||(X.pod[e.pod]&&X.pod[e.pod].name.toLowerCase().includes(q)));
+  return `<div class="bar"><input id="q" placeholder="Search name or pod…" value="${esc(UI.q)}"><span class="sub">${S.employees.length} employees</span><span class="sp"></span><button class="btn pri" data-act="newEmp">Add employee</button></div>
+  <div class="card flush"><table class="tbl"><thead><tr><th>Employee</th><th>Pod</th><th>Allocation</th><th>Weekly off</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td><b>${esc(e.name)}</b>${X.pod[e.pod]&&X.pod[e.pod].lead===e.id?' <span class="tag">Lead</span>':''}</td><td>${esc(X.pod[e.pod]?X.pod[e.pod].name:'—')}</td><td>${allocChips(e)}</td><td>${e.weeklyOffs}/wk${e.prefOff.length?'<div class="sub">prefers '+e.prefOff.map(i=>DOW[i]).join(', ')+'</div>':''}</td><td class="r"><button class="btn sm ghost" data-act="empScope" data-id="${e.id}">Roster</button><button class="btn sm" data-act="editEmp" data-id="${e.id}">Edit</button><button class="btn sm ghost danger" data-act="delEmp" data-id="${e.id}">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function viewBrands(){
+  const single=S.brands.filter(b=>new Set(S.processes.filter(p=>p.brandId===b.id).flatMap(p=>X.procEmps[p.id].map(e=>e.id))).size===1).length;
+  return `<div class="bar"><span class="sub">${S.brands.length} brands · ${single} single-resource (${Math.round(single/Math.max(1,S.brands.length)*100)}%) · ${S.processes.length} processes</span><span class="sp"></span><button class="btn pri" data-act="newBrand">Add brand</button></div>`+
+  S.brands.map(b=>{const ps=S.processes.filter(p=>p.brandId===b.id),ids=new Set(ps.flatMap(p=>X.procEmps[p.id].map(e=>e.id)));
+    return `<div class="card flush" style="margin-bottom:12px"><div class="fxh" style="padding:12px 16px 0"><h3 style="margin:0">${esc(b.name)}</h3><span class="tag">${esc(X.pod[b.pod]?X.pod[b.pod].name:'No pod')}</span><span class="tag ${ids.size===1?'pf':''}">${ids.size===1?'Dedicated resource':ids.size+' employees'}</span><span class="sp"></span><button class="btn sm" data-act="newProc" data-id="${b.id}">Add process</button><button class="btn sm ghost" data-act="editBrand" data-id="${b.id}">Edit</button><button class="btn sm ghost danger" data-act="delBrand" data-id="${b.id}">Delete</button></div>
+    <table class="tbl"><thead><tr><th>Process</th><th>Operating calendar</th><th>Min staff</th><th>Shift</th><th>Assigned</th><th></th></tr></thead><tbody>${ps.map(p=>{const ov=Object.keys(p.dayMin||{}).filter(k=>p.dayMin[k]!==''&&p.dayMin[k]!=null).map(k=>DOW[k]+':'+p.dayMin[k]).concat(Object.keys(p.dateMin||{}).map(k=>k.slice(5)+':'+p.dateMin[k]));
+      return `<tr><td><b>${esc(p.name)}</b></td><td>${calLabel(p)}</td><td>${p.minStaff}${ov.length?'<div class="sub">'+ov.join(', ')+'</div>':''}</td><td>${p.shift}</td><td>${X.procEmps[p.id].map(e=>`<span class="chip">${esc(e.name)}</span>`).join('')||'<span class="tag er">none</span>'}</td><td class="r"><button class="btn sm" data-act="editProc" data-id="${p.id}">Edit</button><button class="btn sm ghost danger" data-act="delProc" data-id="${p.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="6" class="sub">No processes yet.</td></tr>'}</tbody></table></div>`}).join('');
+}
+function viewPods(){
+  return `<div class="bar"><span class="sub">${S.pods.length} pods</span><span class="sp"></span><button class="btn pri" data-act="newPod">Add pod</button></div><div class="cols">${S.pods.map(p=>{const es=S.employees.filter(e=>e.pod===p.id),bs=S.brands.filter(b=>b.pod===p.id);
+    return `<div class="card"><div class="fxh"><h3 style="margin:0">${esc(p.name)}</h3><span class="sp"></span><button class="btn sm" data-act="editPod" data-id="${p.id}">Edit</button><button class="btn sm ghost danger" data-act="delPod" data-id="${p.id}">Delete</button></div><div class="sub">Lead: <b style="color:var(--fg)">${esc(X.emp[p.lead]?X.emp[p.lead].name:'Not set')}</b> · ${es.length} employees · ${bs.length} brands</div><div style="margin-top:8px">${bs.map(b=>`<span class="chip">${esc(b.name)}</span>`).join('')}</div><button class="btn sm" style="margin-top:10px" data-act="podRoster" data-id="${p.id}">Open pod roster</button></div>`}).join('')}</div>`;
+}
+function viewCalendar(){
+  const hs=S.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)),ls=S.leaves.filter(l=>l.d.startsWith(S.month)).sort((a,b)=>a.d.localeCompare(b.d)||a.e.localeCompare(b.e));
+  return `<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))"><div class="card flush"><div class="fxh" style="padding:12px 16px 0"><h3 style="margin:0">Public holidays</h3><span class="sp"></span><button class="btn sm pri" data-act="newHol">Add</button></div><table class="tbl"><tbody>${hs.map(h=>`<tr><td>${fmt(h.date)} ${h.date.slice(0,4)}</td><td>${esc(h.name)}</td><td class="r"><button class="btn sm ghost danger" data-act="delHol" data-d="${h.date}">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="card flush"><div class="fxh" style="padding:12px 16px 0"><h3 style="margin:0">Leaves &amp; comp-offs · ${monLabel()}</h3><span class="sp"></span><button class="btn sm pri" data-act="newLeave">Add</button></div><table class="tbl"><tbody>${ls.map(l=>`<tr><td>${fmt(l.d)}</td><td>${esc(X.emp[l.e]?X.emp[l.e].name:l.e)}</td><td><span class="tag ${l.type==='L'?'pf':''}">${LBL[l.type]}</span></td><td class="r"><button class="btn sm ghost danger" data-act="delLeave" data-e="${l.e}" data-d="${l.d}">✕</button></td></tr>`).join('')||'<tr><td class="sub">None this month.</td></tr>'}</tbody></table></div></div>`;
+}
+function viewSettings(){
+  const s=S.settings;
+  return `<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))"><div class="card"><h3>Scheduling parameters</h3>
+  <div class="f" style="margin:8px 0"><label class="l">Max processes per person per day (own + backup)</label><input type="number" data-set="maxLoad" min="1" value="${s.maxLoad}"></div>
+  <div class="f" style="margin:8px 0"><label class="l">Max consecutive working days</label><input type="number" data-set="maxConsecutive" min="1" value="${s.maxConsecutive}"></div>
+  <label class="chk"><input type="checkbox" data-set="crossPod" ${s.crossPod?'checked':''}> Allow backup cover from other pods (same pod is always preferred)</label>
+  <h3 style="margin-top:18px">Data</h3><div class="bar"><button class="btn" data-act="exportJson">Export JSON</button><button class="btn" data-act="importJson">Import JSON</button><button class="btn danger" data-act="reset">Reset sample data</button></div><input type="file" id="imp" accept=".json" style="display:none"></div>
+  <div class="card"><h3>Assumptions &amp; logic</h3><ul style="padding-left:18px;margin:6px 0;line-height:1.7">
+  <li>Weeks run Mon–Sun; the streak check ignores the leading run in a partial first week (prior-month history is unknown); partial weeks at month edges get prorated weekly offs: round(days × offs ÷ 7).</li>
+  <li>A <b>process calendar</b> = days of week it operates + whether public holidays are off. An <b>employee schedule</b> is derived: they work a day if any allocated process operates; otherwise it is an automatic off.</li>
+  <li>Employees work public holidays when an allocated process runs 365 days; comp-off credit is shown per employee.</li>
+  <li>Minimum staffing resolves as: date override → weekday override → process default.</li>
+  <li>Weekly offs are placed greedily, scoring each day by coverage deficit, preferred days, pod-mates already off, and consistency with the previous week.</li>
+  <li><b>Backup cover</b> fills gaps from pod-mates (then other pods), respecting max load and shift compatibility (Night ≠ other shifts). It is always shown as "C", never silent.</li>
+  <li>Severity: <b>mandatory</b> (coverage, allocation, shift clash, broken cover) › <b>rules</b> (weekly-off quota, consecutive days, overload) › <b>preferences</b>.</li>
+  <li>Manual edits are locked (●) and survive regeneration. Leaves are stored as data and always win.</li>
+  <li>State lives in <code>localStorage</code>. The engine (<code>generate</code>, <code>validate</code>, <code>candidates</code>, <code>swapOptions</code>) is pure over the state object <code>S</code> — move it to a backend by serialising <code>S</code>.</li></ul></div></div>`;
+}
+
+/* ---------- 5. ACTIONS ---------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)}
+function showPop(html,ev){const p=$('#pop');p.innerHTML=html;p.style.display='block';const w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(8,Math.min(ev.clientX,innerWidth-w-8))+'px';p.style.top=Math.max(8,Math.min(ev.clientY+8,innerHeight-h-8))+'px'}
+const hidePop=()=>{$('#pop').style.display='none'};
+function modal(title,body,saveFn,wide){UI.ms=saveFn;$('#modal').innerHTML=`<div class="ov" data-act="mOv"><div class="dlg ${wide?'wide':''}"><div class="dh2"><b>${title}</b><button class="x" data-act="mClose">✕</button></div><form id="mf" onsubmit="return false"><div class="db">${body}</div></form><div class="df"><button class="btn" data-act="mClose">${saveFn?'Cancel':'Close'}</button>${saveFn?'<button class="btn pri" data-act="mSave">Save</button>':''}</div></div></div>`}
+const closeModal=()=>{$('#modal').innerHTML='';UI.ms=null};
+const fld=(l,h)=>`<div class="f"><label class="l">${l}</label>${h}</div>`;
+const opt=(arr,sel)=>arr.map(a=>`<option value="${a[0]}" ${a[0]===sel?'selected':''}>${esc(a[1])}</option>`).join('');
+function fillMissing(){daysOf(S.month).forEach(d=>S.employees.forEach(e=>{const k=e.id+'|'+d;if(S.roster[k]===undefined)S.roster[k]=X.leave[k]||autoStatus(e,d)}))}
+function afterEdit(msg){S.dirty=true;S.status='Draft';reindex();fillMissing();closeModal();render();toast(msg||'Saved')}
+function toastImpact(before){const a=gapSet(),n=[...a].filter(k=>!before.has(k)).length,r=[...before].filter(k=>!a.has(k)).length;toast(n?n+' new coverage gap'+(n>1?'s':'')+' — see Issues':r?r+' gap'+(r>1?'s':'')+' resolved':'Updated — no coverage impact')}
+function setStatus(eid,d,s){
+  const before=gapSet(),k=eid+'|'+d,e=X.emp[eid];
+  S.leaves=S.leaves.filter(l=>!(l.e===eid&&l.d===d));
+  if(s==='auto'){delete S.locked[k];S.roster[k]=autoStatus(e,d)}
+  else{S.locked[k]=1;S.roster[k]=s;if(s==='L'||s==='CO')S.leaves.push({e:eid,d,type:s})}
+  if(S.roster[k]!=='W')S.covers=S.covers.filter(c=>!(c.e===eid&&c.d===d));
+  S.status='Draft';reindex();toastImpact(before);render();
+}
+function empForm(e){
+  e=e||{name:'',pod:S.pods[0]&&S.pods[0].id,weeklyOffs:1,prefOff:[],assign:[]};
+  return fld('Name',`<input name="name" value="${esc(e.name)}">`)+`<div class="row2">${fld('Pod',`<select name="pod">${opt(S.pods.map(p=>[p.id,p.name]),e.pod)}</select>`)}${fld('Weekly offs per week',`<input type="number" name="wo" min="0" max="3" value="${e.weeklyOffs}">`)}</div>`+
+  fld('Preferred weekly-off days (soft)',DOW.map((n,i)=>`<label class="chk"><input type="checkbox" name="pref" value="${i}" ${e.prefOff.includes(i)?'checked':''}>${n}</label>`).join(''))+
+  fld('Brand / process allocation',S.brands.map(b=>`<div class="bg"><div class="bgt">${esc(b.name)}</div>${S.processes.filter(p=>p.brandId===b.id).map(p=>`<label class="chk"><input type="checkbox" name="asg" value="${p.id}" ${e.assign.includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')}</div>`).join(''));
+}
+function procForm(p,brandId){
+  p=p||{name:'CS',brandId,cal:PRESET.daily,minStaff:1,dayMin:{},dateMin:{},shift:'Day'};
+  const pre=p.cal.days.length===7?(p.cal.phOff?'daily':'365'):(p.cal.days.length===6&&!p.cal.days.includes(0)&&p.cal.phOff?'sunoff':'custom');
+  const dm=Object.keys(p.dateMin||{}).map(k=>k+':'+p.dateMin[k]).join(', ');
+  return `<div class="row2">${fld('Process',`<input name="name" list="pn" value="${esc(p.name)}"><datalist id="pn"><option>CS<option>ACC<option>NDR<option>Retention</datalist>`)}${fld('Shift',`<select name="shift">${SHIFTS.map(s=>`<option ${s===p.shift?'selected':''}>${s}</option>`).join('')}</select>`)}</div>`+
+  fld('Operating calendar',`<select id="preset" onchange="applyPreset(this.value)"><option value="365" ${pre==='365'?'selected':''}>365 days (incl. Sundays &amp; holidays)</option><option value="daily" ${pre==='daily'?'selected':''}>Daily, public holidays off</option><option value="sunoff" ${pre==='sunoff'?'selected':''}>Sundays &amp; public holidays off</option><option value="custom" ${pre==='custom'?'selected':''}>Custom</option></select><div style="margin-top:6px">${DOW.map((n,i)=>`<label class="chk"><input type="checkbox" name="cd" value="${i}" ${p.cal.days.includes(i)?'checked':''}>${n}</label>`).join('')}<label class="chk"><input type="checkbox" name="phoff" ${p.cal.phOff?'checked':''}>Public holidays off</label></div>`)+
+  `<div class="row2">${fld('Minimum staff (default)',`<input type="number" name="min" min="0" value="${p.minStaff}">`)}<div></div></div>`+
+  fld('Weekday override (blank = default)',`<div class="row7">${DOW.map((n,i)=>`<div><div class="sub" style="text-align:center">${n}</div><input type="number" name="dm${i}" min="0" value="${p.dayMin&&p.dayMin[i]!=null?p.dayMin[i]:''}"></div>`).join('')}</div>`)+
+  fld('Specific dates (YYYY-MM-DD:min, comma-separated)',`<textarea name="dmd" placeholder="2027-01-14:2, 2027-01-31:3">${esc(dm)}</textarea>`)+
+  fld('Resource allocation',S.pods.map(pd=>`<div class="bg"><div class="bgt">${esc(pd.name)}</div>${S.employees.filter(e=>e.pod===pd.id).map(e=>`<label class="chk"><input type="checkbox" name="emp" value="${e.id}" ${p.id&&e.assign.includes(p.id)?'checked':''}>${esc(e.name)}</label>`).join('')}</div>`).join(''));
+}
+window.applyPreset=v=>{if(!PRESET[v])return;document.querySelectorAll('[name=cd]').forEach(c=>c.checked=PRESET[v].days.includes(+c.value));document.querySelector('[name=phoff]').checked=PRESET[v].phOff};
+
+const A={
+  nav(a){UI.view=a.v;UI.impact=UI.view==='changes'?UI.impact:UI.impact;render()},
+  theme(){document.documentElement.classList.toggle('dark');try{localStorage.setItem(LS+'-dark',document.documentElement.classList.contains('dark')?'1':'')}catch(e){}},
+  gen(){const n=Object.keys(S.locked).length;generate();render();toast('Roster generated'+(n?' · kept '+n+' manual edits':''))},
+  publish(){const er=ISS.filter(i=>i.sev==='error').length;if(er&&!confirm(er+' mandatory issue(s) are unresolved. Publish anyway?'))return;S.status='Published';render();toast('Roster published')},
+  scope(a){UI.scope=a.v;UI.sid=null;render()},
+  empScope(a){UI.view='roster';UI.scope='employee';UI.sid=a.id;render()},
+  goProc(a){UI.view='roster';UI.scope='process';UI.sid=a.id;render()},
+  podRoster(a){UI.view='roster';UI.scope='pod';UI.sid=a.id;render()},
+  sev(a){UI.sev=a.v;render()},
+  autoFix(){const b=gapSet();resolveCovers(daysOf(S.month),false);reindex();toastImpact(b);render()},
+  cell(a,t,ev){
+    const e=X.emp[a.e],d=a.d,k=e.id+'|'+d,s=st(e.id,d),cv=X.covE[k]||[];
+    const gaps=S.processes.filter(p=>req(p,d)&&workers(p,d).n<req(p,d)&&!X.procEmps[p.id].includes(e));
+    showPop(`<div class="pt">${esc(e.name)}</div><div class="ps">${fmt(d)}${S.locked[k]?' · manual edit':''}</div>`+
+      ['W','WO','PH','L','CO'].map(x=>`<button class="pi ${x===s?'on':''}" data-act="setSt" data-e="${e.id}" data-d="${d}" data-s="${x}"><span><span class="dot c s-${x}" style="margin:0;display:inline-block;width:12px;height:12px;vertical-align:-2px"></span> ${LBL[x]}</span>${x===s?'✓':''}</button>`).join('')+
+      (S.locked[k]?`<button class="pi" data-act="setSt" data-e="${e.id}" data-d="${d}" data-s="auto">Reset to auto</button>`:'')+
+      (cv.length?'<div class="ps">Covering</div>'+cv.map(c=>{const p=X.proc[c.p];return `<div class="pi"><span>${esc(X.brand[p.brandId].name)} · ${esc(p.name)}</span><a data-act="rmCover" data-e="${e.id}" data-d="${d}" data-p="${c.p}" style="cursor:pointer;color:var(--red)">✕</a></div>`}).join(''):'')+
+      (s==='W'&&gaps.length?`<div class="ps">Assign backup cover for a gap</div><div style="padding:0 6px 6px"><select id="cvsel" style="width:100%">${gaps.map(p=>`<option value="${p.id}">${esc(X.brand[p.brandId].name)} · ${esc(p.name)} (${workers(p,d).n}/${req(p,d)})</option>`).join('')}</select><button class="btn sm" style="margin-top:6px" data-act="addCover" data-e="${e.id}" data-d="${d}">Assign</button></div>`:''),ev);
+  },
+  setStatus(){},
+  setSt(a){setStatus(a.e,a.d,a.s)},
+  addCover(a){const pid=$('#cvsel').value,b=gapSet();S.covers.push({e:a.e,d:a.d,p:pid,manual:true});S.status='Draft';reindex();toastImpact(b);render()},
+  rmCover(a){const b=gapSet();S.covers=S.covers.filter(c=>!(c.e===a.e&&c.d===a.d&&c.p===a.p));S.status='Draft';reindex();toastImpact(b);render()},
+  covcell(a,t,ev){
+    const p=X.proc[a.p],d=a.d,r=req(p,d),w=workers(p,d),off=X.procEmps[p.id].filter(e=>st(e.id,d)!=='W');
+    showPop(`<div class="pt">${esc(X.brand[p.brandId].name)} · ${esc(p.name)}</div><div class="ps">${fmt(d)} · need ${r}, have ${w.n}</div>`+w.own.map(e=>`<div class="pi"><span>${esc(e.name)}</span><span class="tag okt">working</span></div>`).join('')+w.cv.map(e=>`<div class="pi"><span>${esc(e.name)}</span><span class="tag okt">backup</span></div>`).join('')+off.map(e=>`<div class="pi"><span>${esc(e.name)}</span><span class="tag">${LBL[st(e.id,d)]||'—'}</span></div>`).join('')+(w.n<r?`<div style="padding:4px 6px"><button class="btn sm pri" data-act="fix" data-p="${p.id}" data-d="${d}">Resolve…</button></div>`:''),ev);
+  },
+  fix(a){UI.fix=a;modal('Resolve coverage gap',fixHtml(a.p,a.d),null,true)},
+  applyCover(a){S.covers.push({e:a.e,d:a.d,p:a.p,manual:true});afterFix(a)},
+  applySwap(a){const k1=a.e+'|'+a.from,k2=a.e+'|'+a.to;S.roster[k1]='W';S.roster[k2]='WO';S.locked[k1]=1;S.locked[k2]=1;afterFix(UI.fix||{})},
+  chgLeave(){
+    const e=$('#cl-e').value,a=$('#cl-from').value,b=$('#cl-to').value||a,t=$('#cl-t').value;if(!a)return toast('Pick a date');
+    const snap=JSON.stringify(S),before=gapSet();
+    range(a,b<a?a:b).forEach(d=>{S.leaves=S.leaves.filter(l=>!(l.e===e&&l.d===d));S.leaves.push({e,d,type:t});S.roster[e+'|'+d]=t;S.locked[e+'|'+d]=1;S.covers=S.covers.filter(c=>!(c.e===e&&c.d===d))});
+    S.status='Draft';reindex();const after=gapSet();
+    UI.impact={title:X.emp[e].name+' · '+LBL[t]+' '+fmt(a)+(b>a?' – '+fmt(b):''),newGaps:[...after].filter(k=>!before.has(k)),snap};render();
+  },
+  chgReq(){
+    const pid=$('#cr-p').value,a=$('#cr-from').value,b=$('#cr-to').value||a,n=+$('#cr-n').value;if(!a)return toast('Pick a date');
+    const snap=JSON.stringify(S),before=gapSet(),p=X.proc[pid];
+    p.dateMin=p.dateMin||{};range(a,b<a?a:b).forEach(d=>p.dateMin[d]=n);
+    S.status='Draft';reindex();const after=gapSet();
+    UI.impact={title:X.brand[p.brandId].name+' · '+p.name+' needs '+n+' staff '+fmt(a)+(b>a?' – '+fmt(b):''),newGaps:[...after].filter(k=>!before.has(k)),snap};render();
+  },
+  undoChange(){if(UI.impact){S=JSON.parse(UI.impact.snap);UI.impact=null;render();toast('Change undone')}},
+  autoResolveImpact(){const ds=[...new Set(UI.impact.newGaps.map(k=>k.split('|')[1]))];resolveCovers(ds,false);reindex();render();toast('Backup cover applied where possible')},
+  newEmp(){modal('Add employee',empForm(),()=>saveEmp(null),true)},
+  editEmp(a){modal('Edit employee',empForm(X.emp[a.id]),()=>saveEmp(a.id),true)},
+  delEmp(a){if(!confirm('Remove '+X.emp[a.id].name+'?'))return;S.employees=S.employees.filter(e=>e.id!==a.id);S.covers=S.covers.filter(c=>c.e!==a.id);S.leaves=S.leaves.filter(l=>l.e!==a.id);S.pods.forEach(p=>{if(p.lead===a.id)p.lead=null});afterEdit('Employee removed')},
+  newBrand(){modal('Add brand',fld('Brand name','<input name="name">')+fld('Pod',`<select name="pod">${opt(S.pods.map(p=>[p.id,p.name]),S.pods[0]&&S.pods[0].id)}</select>`),()=>{const f=new FormData($('#mf')),n=(f.get('name')||'').trim();if(!n)return toast('Name required');S.brands.push({id:nextId('B',S.brands),name:n,pod:f.get('pod')});afterEdit('Brand added')})},
+  editBrand(a){const b=X.brand[a.id];modal('Edit brand',fld('Brand name',`<input name="name" value="${esc(b.name)}">`)+fld('Pod',`<select name="pod">${opt(S.pods.map(p=>[p.id,p.name]),b.pod)}</select>`),()=>{const f=new FormData($('#mf'));b.name=f.get('name');b.pod=f.get('pod');afterEdit()})},
+  delBrand(a){if(!confirm('Delete brand and its processes?'))return;const ids=S.processes.filter(p=>p.brandId===a.id).map(p=>p.id);S.processes=S.processes.filter(p=>p.brandId!==a.id);S.employees.forEach(e=>e.assign=e.assign.filter(x=>!ids.includes(x)));S.covers=S.covers.filter(c=>!ids.includes(c.p));S.brands=S.brands.filter(b=>b.id!==a.id);afterEdit('Brand deleted')},
+  newProc(a){modal('Add process',procForm(null,a.id),()=>saveProc(null,a.id),true)},
+  editProc(a){modal('Edit process',procForm(X.proc[a.id]),()=>saveProc(a.id),true)},
+  delProc(a){if(!confirm('Delete this process?'))return;S.processes=S.processes.filter(p=>p.id!==a.id);S.employees.forEach(e=>e.assign=e.assign.filter(x=>x!==a.id));S.covers=S.covers.filter(c=>c.p!==a.id);afterEdit('Process deleted')},
+  newPod(){modal('Add pod',fld('Pod name','<input name="name">')+fld('Pod lead',`<select name="lead"><option value="">—</option>${opt(S.employees.map(e=>[e.id,e.name]))}</select>`),()=>{const f=new FormData($('#mf'));if(!f.get('name'))return toast('Name required');const id=nextId('POD',S.pods,1);S.pods.push({id,name:f.get('name'),lead:f.get('lead')||null});if(f.get('lead'))X.emp[f.get('lead')].pod=id;afterEdit('Pod added')})},
+  editPod(a){const p=X.pod[a.id];modal('Edit pod',fld('Pod name',`<input name="name" value="${esc(p.name)}">`)+fld('Pod lead',`<select name="lead"><option value="">—</option>${opt(S.employees.filter(e=>e.pod===p.id).map(e=>[e.id,e.name]),p.lead)}</select>`),()=>{const f=new FormData($('#mf'));p.name=f.get('name');p.lead=f.get('lead')||null;afterEdit()})},
+  delPod(a){if(S.employees.some(e=>e.pod===a.id)||S.brands.some(b=>b.pod===a.id))return toast('Move this pod’s employees and brands first');S.pods=S.pods.filter(p=>p.id!==a.id);afterEdit('Pod deleted')},
+  newHol(){modal('Add public holiday',fld('Date','<input type="date" name="d">')+fld('Name','<input name="n">'),()=>{const f=new FormData($('#mf'));if(!f.get('d'))return toast('Pick a date');S.holidays=S.holidays.filter(h=>h.date!==f.get('d'));S.holidays.push({date:f.get('d'),name:f.get('n')||'Holiday'});afterEdit('Holiday added — regenerate to re-plan')})},
+  delHol(a){S.holidays=S.holidays.filter(h=>h.date!==a.d);afterEdit('Holiday removed')},
+  newLeave(){modal('Add leave / comp-off',fld('Employee',`<select name="e">${opt(S.employees.map(e=>[e.id,e.name]))}</select>`)+`<div class="row2">${fld('From','<input type="date" name="a">')}${fld('To','<input type="date" name="b">')}</div>`+fld('Type','<select name="t"><option value="L">Leave</option><option value="CO">Comp-off</option></select>'),()=>{const f=new FormData($('#mf'));const a=f.get('a');if(!a)return toast('Pick dates');range(a,f.get('b')||a).forEach(d=>{S.leaves=S.leaves.filter(l=>!(l.e===f.get('e')&&l.d===d));S.leaves.push({e:f.get('e'),d,type:f.get('t')});S.roster[f.get('e')+'|'+d]=f.get('t')});afterEdit('Added — use “Handle changes” to see impact')})},
+  delLeave(a){S.leaves=S.leaves.filter(l=>!(l.e===a.e&&l.d===a.d));const e=X.emp[a.e];if(e)S.roster[a.e+'|'+a.d]=autoStatus(e,a.d);afterEdit('Leave removed')},
+  csv(){const days=daysOf(S.month);const rows=[['Employee','Pod','Allocation'].concat(days.map(d=>d.slice(8)+' '+DOW[dowOf(d)]))];S.employees.forEach(e=>rows.push([e.name,X.pod[e.pod]?X.pod[e.pod].name:'',X.empProcs[e.id].map(p=>X.brand[p.brandId].name+' '+p.name).join(' | ')].concat(days.map(d=>{const s=st(e.id,d);return s==='W'&&(X.covE[e.id+'|'+d]||[]).length?'W+Cover':s}))));dl(rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'roster-'+S.month+'.csv','text/csv')},
+  exportJson(){dl(JSON.stringify(S,null,2),'roster-data.json','application/json')},
+  importJson(){$('#imp').click()},
+  reset(){if(!confirm('Replace everything with fresh sample data?'))return;S=sample();reindex();generate();UI.impact=null;render();toast('Sample data restored')},
+  mOv(a,t,ev){if(ev.target===t)closeModal()},mClose(){closeModal()},mSave(){if(UI.ms)UI.ms()}
+};
+function dl(txt,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+function afterFix(a){reindex();S.status='Draft';if(UI.fix&&UI.fix.p&&gapNow(UI.fix.p,UI.fix.d)&&$('#modal').innerHTML){modal('Resolve coverage gap',fixHtml(UI.fix.p,UI.fix.d),null,true)}else closeModal();render();toast('Applied')}
+function saveEmp(id){
+  const f=new FormData($('#mf')),n=(f.get('name')||'').trim();if(!n)return toast('Name required');
+  let e=id?X.emp[id]:null;if(!e){e={id:nextId('E',S.employees),assign:[]};S.employees.push(e)}
+  e.name=n;e.pod=f.get('pod');e.weeklyOffs=+f.get('wo')||0;e.prefOff=f.getAll('pref').map(Number);e.assign=f.getAll('asg');afterEdit(id?'Employee updated':'Employee added');
+}
+function saveProc(id,brandId){
+  const f=new FormData($('#mf'));let p=id?X.proc[id]:null;
+  if(!p){p={id:nextId('P',S.processes),brandId};S.processes.push(p)}
+  p.name=(f.get('name')||'CS').trim();p.shift=f.get('shift');p.minStaff=+f.get('min')||0;
+  p.cal={days:f.getAll('cd').map(Number),phOff:!!f.get('phoff')};
+  p.dayMin={};ALL7.forEach(i=>{const v=f.get('dm'+i);if(v!==''&&v!=null)p.dayMin[i]=+v});
+  p.dateMin={};String(f.get('dmd')||'').split(/[\s,]+/).filter(Boolean).forEach(x=>{const a=x.split(':');if(/^\d{4}-\d\d-\d\d$/.test(a[0])&&a[1]!==''&&a[1]!=null)p.dateMin[a[0]]=+a[1]});
+  const chosen=f.getAll('emp');S.employees.forEach(e=>{e.assign=e.assign.filter(x=>x!==p.id);if(chosen.includes(e.id))e.assign.push(p.id)});
+  afterEdit(id?'Process updated':'Process added');
+}
+
+document.addEventListener('click',ev=>{
+  const inPop=!!ev.target.closest('#pop');if(!inPop)hidePop();
+  const t=ev.target.closest('[data-act]');if(!t)return;
+  const fn=A[t.dataset.act];if(fn){fn(t.dataset,t,ev);if(inPop&&t.dataset.act!=='cell')hidePop()}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.id==='mon'){if(t.value){S.month=t.value;UI.impact=null;render()}}
+  else if(t.id==='sid'){UI.sid=t.value;render()}
+  else if(t.id==='covpod'){UI.covPod=t.value;render()}
+  else if(t.id==='gapsonly'){UI.gapsOnly=t.checked;render()}
+  else if(t.dataset&&t.dataset.set){const k=t.dataset.set;S.settings[k]=t.type==='checkbox'?t.checked:Math.max(1,+t.value||1);S.status='Draft';render();toast('Setting saved — regenerate to apply to the plan')}
+  else if(t.id==='imp'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.employees||!j.processes)throw 0;S=j;UI.impact=null;render();toast('Data imported')}catch(e){toast('Invalid file')}};r.readAsText(t.files[0])}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){UI.q=ev.target.value;render();const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){hidePop();closeModal()}});
+
+/* ---------- init ---------- */
+(function init(){
+  try{if(localStorage.getItem(LS+'-dark'))document.documentElement.classList.add('dark')}catch(e){}
+  S=load();
+  if(!S||!S.employees){S=sample();reindex();generate()}
+  render();
+})();
+</script>
+</body>
+</html>

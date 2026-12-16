@@ -1,0 +1,1710 @@
+{
+ "month": "2027-01",
+ "pods": [
+  {
+   "id": "POD1",
+   "name": "Atlas",
+   "lead": "E13"
+  },
+  {
+   "id": "POD2",
+   "name": "Beacon",
+   "lead": "E14"
+  },
+  {
+   "id": "POD3",
+   "name": "Comet",
+   "lead": "E15"
+  },
+  {
+   "id": "POD4",
+   "name": "Delta",
+   "lead": "E16"
+  }
+ ],
+ "brands": [
+  {
+   "id": "B01",
+   "name": "Lumen Skincare",
+   "pod": "POD1"
+  },
+  {
+   "id": "B02",
+   "name": "Kaffa Roasters",
+   "pod": "POD2"
+  },
+  {
+   "id": "B03",
+   "name": "Threadly",
+   "pod": "POD3"
+  },
+  {
+   "id": "B04",
+   "name": "Nomad Footwear",
+   "pod": "POD4"
+  },
+  {
+   "id": "B05",
+   "name": "Ayura Herbals",
+   "pod": "POD1"
+  },
+  {
+   "id": "B06",
+   "name": "Bloomtide",
+   "pod": "POD1"
+  },
+  {
+   "id": "B07",
+   "name": "Pixel Pet",
+   "pod": "POD2"
+  },
+  {
+   "id": "B08",
+   "name": "Urban Weave",
+   "pod": "POD3"
+  },
+  {
+   "id": "B09",
+   "name": "Zesta Snacks",
+   "pod": "POD4"
+  },
+  {
+   "id": "B10",
+   "name": "Orbit Gadgets",
+   "pod": "POD1"
+  },
+  {
+   "id": "B11",
+   "name": "Mellow Candles",
+   "pod": "POD2"
+  },
+  {
+   "id": "B12",
+   "name": "Veda Organics",
+   "pod": "POD3"
+  },
+  {
+   "id": "B13",
+   "name": "Trailmate",
+   "pod": "POD4"
+  },
+  {
+   "id": "B14",
+   "name": "Sipwell",
+   "pod": "POD1"
+  },
+  {
+   "id": "B15",
+   "name": "Cocoa & Co",
+   "pod": "POD2"
+  },
+  {
+   "id": "B16",
+   "name": "Fable Books",
+   "pod": "POD3"
+  },
+  {
+   "id": "B17",
+   "name": "Haven Home",
+   "pod": "POD4"
+  },
+  {
+   "id": "B18",
+   "name": "Glow Theory",
+   "pod": "POD1"
+  },
+  {
+   "id": "B19",
+   "name": "Rustic Roots",
+   "pod": "POD2"
+  },
+  {
+   "id": "B20",
+   "name": "Muse Jewels",
+   "pod": "POD3"
+  },
+  {
+   "id": "B21",
+   "name": "Kinfolk Tees",
+   "pod": "POD4"
+  },
+  {
+   "id": "B22",
+   "name": "Brewline",
+   "pod": "POD1"
+  },
+  {
+   "id": "B23",
+   "name": "Nimbus Audio",
+   "pod": "POD2"
+  },
+  {
+   "id": "B24",
+   "name": "Saffron Spice",
+   "pod": "POD3"
+  },
+  {
+   "id": "B25",
+   "name": "Petal Perfumes",
+   "pod": "POD4"
+  },
+  {
+   "id": "B26",
+   "name": "Stride Active",
+   "pod": "POD1"
+  },
+  {
+   "id": "B27",
+   "name": "Juno Kids",
+   "pod": "POD2"
+  }
+ ],
+ "processes": [
+  {
+   "id": "P01",
+   "brandId": "B01",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 2,
+   "dayMin": {
+    "0": 1
+   },
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P02",
+   "brandId": "B01",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P03",
+   "brandId": "B01",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P04",
+   "brandId": "B02",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {
+    "2027-01-14": 2
+   },
+   "shift": "Evening"
+  },
+  {
+   "id": "P05",
+   "brandId": "B02",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P06",
+   "brandId": "B03",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P07",
+   "brandId": "B03",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P08",
+   "brandId": "B03",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Evening"
+  },
+  {
+   "id": "P09",
+   "brandId": "B04",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P10",
+   "brandId": "B04",
+   "name": "Retention",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Night"
+  },
+  {
+   "id": "P11",
+   "brandId": "B05",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 2,
+   "dayMin": {
+    "0": 1,
+    "6": 1
+   },
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P12",
+   "brandId": "B05",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P13",
+   "brandId": "B06",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P14",
+   "brandId": "B07",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P15",
+   "brandId": "B07",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P16",
+   "brandId": "B08",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P17",
+   "brandId": "B08",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P18",
+   "brandId": "B09",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P19",
+   "brandId": "B09",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P20",
+   "brandId": "B09",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P21",
+   "brandId": "B10",
+   "name": "Retention",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P22",
+   "brandId": "B10",
+   "name": "CS",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P23",
+   "brandId": "B11",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P24",
+   "brandId": "B11",
+   "name": "Retention",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P25",
+   "brandId": "B12",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P26",
+   "brandId": "B13",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P27",
+   "brandId": "B14",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P28",
+   "brandId": "B14",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P29",
+   "brandId": "B15",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P30",
+   "brandId": "B15",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P31",
+   "brandId": "B16",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P32",
+   "brandId": "B16",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P33",
+   "brandId": "B16",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P34",
+   "brandId": "B17",
+   "name": "Retention",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P35",
+   "brandId": "B17",
+   "name": "CS",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P36",
+   "brandId": "B18",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P37",
+   "brandId": "B18",
+   "name": "Retention",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P38",
+   "brandId": "B19",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P39",
+   "brandId": "B20",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P40",
+   "brandId": "B21",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P41",
+   "brandId": "B21",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P42",
+   "brandId": "B22",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P43",
+   "brandId": "B22",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P44",
+   "brandId": "B23",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P45",
+   "brandId": "B23",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P46",
+   "brandId": "B23",
+   "name": "NDR",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P47",
+   "brandId": "B24",
+   "name": "Retention",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P48",
+   "brandId": "B24",
+   "name": "CS",
+   "cal": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P49",
+   "brandId": "B25",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P50",
+   "brandId": "B25",
+   "name": "Retention",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P51",
+   "brandId": "B26",
+   "name": "ACC",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": true
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  },
+  {
+   "id": "P52",
+   "brandId": "B27",
+   "name": "CS",
+   "cal": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "phOff": false
+   },
+   "minStaff": 1,
+   "dayMin": {},
+   "dateMin": {},
+   "shift": "Day"
+  }
+ ],
+ "employees": [
+  {
+   "id": "E01",
+   "name": "Aarav Mehta",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P01"
+   ]
+  },
+  {
+   "id": "E02",
+   "name": "Diya Sharma",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P01",
+    "P02"
+   ]
+  },
+  {
+   "id": "E03",
+   "name": "Rohan Iyer",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P01",
+    "P03"
+   ]
+  },
+  {
+   "id": "E04",
+   "name": "Priya Nair",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P04"
+   ]
+  },
+  {
+   "id": "E05",
+   "name": "Kabir Singh",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P04",
+    "P05"
+   ]
+  },
+  {
+   "id": "E06",
+   "name": "Ananya Rao",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P06"
+   ]
+  },
+  {
+   "id": "E07",
+   "name": "Vihaan Gupta",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [
+    6
+   ],
+   "assign": [
+    "P07"
+   ]
+  },
+  {
+   "id": "E08",
+   "name": "Ishita Das",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P08"
+   ]
+  },
+  {
+   "id": "E09",
+   "name": "Arjun Reddy",
+   "pod": "POD4",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P09"
+   ]
+  },
+  {
+   "id": "E10",
+   "name": "Meera Joshi",
+   "pod": "POD4",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P10"
+   ]
+  },
+  {
+   "id": "E11",
+   "name": "Sahil Khan",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P11",
+    "P12"
+   ]
+  },
+  {
+   "id": "E12",
+   "name": "Neha Verma",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P11"
+   ]
+  },
+  {
+   "id": "E13",
+   "name": "Aditya Patil",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P13"
+   ]
+  },
+  {
+   "id": "E14",
+   "name": "Kavya Menon",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P14",
+    "P15"
+   ]
+  },
+  {
+   "id": "E15",
+   "name": "Rahul Desai",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [
+    0
+   ],
+   "assign": [
+    "P16",
+    "P17"
+   ]
+  },
+  {
+   "id": "E16",
+   "name": "Sneha Kulkarni",
+   "pod": "POD4",
+   "weeklyOffs": 1,
+   "prefOff": [
+    6
+   ],
+   "assign": [
+    "P18",
+    "P19",
+    "P20"
+   ]
+  },
+  {
+   "id": "E17",
+   "name": "Varun Malhotra",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [
+    6
+   ],
+   "assign": [
+    "P21",
+    "P22"
+   ]
+  },
+  {
+   "id": "E18",
+   "name": "Tanya Bose",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [
+    6
+   ],
+   "assign": [
+    "P23",
+    "P24"
+   ]
+  },
+  {
+   "id": "E19",
+   "name": "Yash Thakur",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P25"
+   ]
+  },
+  {
+   "id": "E20",
+   "name": "Pooja Shetty",
+   "pod": "POD4",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P26"
+   ]
+  },
+  {
+   "id": "E21",
+   "name": "Manav Chopra",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P27",
+    "P28"
+   ]
+  },
+  {
+   "id": "E22",
+   "name": "Riya Banerjee",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P29",
+    "P30"
+   ]
+  },
+  {
+   "id": "E23",
+   "name": "Karan Bhatt",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P31",
+    "P32",
+    "P33"
+   ]
+  },
+  {
+   "id": "E24",
+   "name": "Simran Kaur",
+   "pod": "POD4",
+   "weeklyOffs": 1,
+   "prefOff": [
+    3
+   ],
+   "assign": [
+    "P34",
+    "P35"
+   ]
+  },
+  {
+   "id": "E25",
+   "name": "Dev Pillai",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [
+    0
+   ],
+   "assign": [
+    "P36",
+    "P37"
+   ]
+  },
+  {
+   "id": "E26",
+   "name": "Aisha Siddiqui",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P38"
+   ]
+  },
+  {
+   "id": "E27",
+   "name": "Nikhil Jain",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P39"
+   ]
+  },
+  {
+   "id": "E28",
+   "name": "Shruti Agarwal",
+   "pod": "POD4",
+   "weeklyOffs": 1,
+   "prefOff": [
+    0
+   ],
+   "assign": [
+    "P40",
+    "P41"
+   ]
+  },
+  {
+   "id": "E29",
+   "name": "Omkar Pawar",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P42",
+    "P43"
+   ]
+  },
+  {
+   "id": "E30",
+   "name": "Tara Fernandes",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [
+    6
+   ],
+   "assign": [
+    "P44",
+    "P45",
+    "P46"
+   ]
+  },
+  {
+   "id": "E31",
+   "name": "Harsh Vora",
+   "pod": "POD3",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P47",
+    "P48"
+   ]
+  },
+  {
+   "id": "E32",
+   "name": "Mitali Sawant",
+   "pod": "POD4",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P49",
+    "P50"
+   ]
+  },
+  {
+   "id": "E33",
+   "name": "Siddharth Rane",
+   "pod": "POD1",
+   "weeklyOffs": 1,
+   "prefOff": [
+    2
+   ],
+   "assign": [
+    "P51"
+   ]
+  },
+  {
+   "id": "E34",
+   "name": "Anjali Kamat",
+   "pod": "POD2",
+   "weeklyOffs": 1,
+   "prefOff": [],
+   "assign": [
+    "P52"
+   ]
+  }
+ ],
+ "leaves": [
+  {
+   "e": "E14",
+   "d": "2027-01-11",
+   "type": "L"
+  },
+  {
+   "e": "E14",
+   "d": "2027-01-12",
+   "type": "L"
+  },
+  {
+   "e": "E20",
+   "d": "2027-01-20",
+   "type": "L"
+  },
+  {
+   "e": "E06",
+   "d": "2027-01-08",
+   "type": "CO"
+  },
+  {
+   "e": "E27",
+   "d": "2027-01-22",
+   "type": "CO"
+  },
+  {
+   "e": "E03",
+   "d": "2027-01-27",
+   "type": "L"
+  },
+  {
+   "e": "E03",
+   "d": "2027-01-28",
+   "type": "L"
+  },
+  {
+   "e": "E31",
+   "d": "2027-01-04",
+   "type": "L"
+  },
+  {
+   "e": "E31",
+   "d": "2027-01-05",
+   "type": "L"
+  }
+ ],
+ "roster": {},
+ "locked": {},
+ "covers": [],
+ "status": "Draft",
+ "dirty": false,
+ "holidays": [
+  {
+   "date": "2026-11-08",
+   "name": "Diwali"
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas"
+  },
+  {
+   "date": "2027-01-01",
+   "name": "New Year's Day"
+  },
+  {
+   "date": "2027-01-26",
+   "name": "Republic Day"
+  }
+ ],
+ "settings": {
+  "maxLoad": 4,
+  "maxConsecutive": 6,
+  "crossPod": true
+ }
+}
