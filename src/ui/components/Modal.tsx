@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { CloseIcon } from './Icons';
 
 interface ModalProps {
   title: string;
@@ -50,7 +51,7 @@ export function Modal({ title, wide = false, onClose, footer, children }: ModalP
         <div className="dh2">
           <b id={titleId}>{title}</b>
           <button type="button" className="x" onClick={onClose} aria-label="Close dialog">
-            ✕
+            <CloseIcon />
           </button>
         </div>
         <div className="db">{children}</div>

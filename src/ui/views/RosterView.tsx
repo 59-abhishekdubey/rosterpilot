@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useMemo, useState, type MouseEvent } from 'react';
 import { cellKey, daysOf, dowOf } from '@/domain';
-import type { Employee, Process } from '@/domain';
+import type { Employee } from '@/domain';
 import { formatMonthLabel } from '../helpers';
 import type { RosterScope } from '../store';
 import { useRoster } from '@/ui/StoreContext';
@@ -9,7 +9,9 @@ import { CellPopover, type CellPopTarget } from '../components/CellPopover';
 import { EmployeeSummaryCard } from '../components/EmployeeSummaryCard';
 import { FixPanel } from '../components/FixPanel';
 import { GridLegend, RosterGrid } from '../components/Grid';
+import { StarIcon } from '../components/Icons';
 import { Modal } from '../components/Modal';
+import { resolveRosterScope } from '../components/RosterScopeHelpers';
 import { RosterTopRows } from '../components/RosterTopRows';
 
 export function RosterView() {
@@ -100,52 +102,14 @@ export function RosterView() {
     );
   }
 
-  const scopeOptions: [string, string][] =
-    scope === 'pod'
-      ? app.pods.map((p) => [p.id, p.name])
-      : scope === 'brand'
-        ? app.brands.map((b) => [b.id, b.name])
-        : scope === 'process'
-          ? app.processes.map((p) => [p.id, `${brandById.get(p.brandId)?.name ?? ''} · ${p.name}`])
-          : scope === 'employee'
-            ? app.employees.map((e) => [e.id, e.name])
-            : [];
-
-  const activeSid =
-    scope !== 'company'
-      ? (scopeOptions.find((o) => o[0] === scopeId)?.[0] ?? scopeOptions[0]?.[0] ?? null)
-      : null;
-
-  const involved = (list: readonly Process[]) => {
-    const pidSet = new Set(list.map((p) => p.id));
-    const ids = new Set<string>();
-    for (const e of app.employees) {
-      if (e.allocations.some((pid) => pidSet.has(pid))) ids.add(e.id);
-    }
-    for (const c of app.covers) {
-      if (pidSet.has(c.processId) && c.date.startsWith(app.month)) ids.add(c.employeeId);
-    }
-    return app.employees.filter((e) => ids.has(e.id));
-  };
-
-  let procs: Process[] = [];
-  let emps: Employee[] = [];
-  if (scope === 'company') {
-    emps = app.employees;
-  } else if (scope === 'pod') {
-    procs = app.processes.filter((p) => brandById.get(p.brandId)?.podId === activeSid);
-    emps = app.employees.filter((e) => e.podId === activeSid);
-  } else if (scope === 'brand') {
-    procs = app.processes.filter((p) => p.brandId === activeSid);
-    emps = involved(procs);
-  } else if (scope === 'process') {
-    const p = activeSid ? procById.get(activeSid) : undefined;
-    procs = p ? [p] : [];
-    emps = involved(procs);
-  } else if (scope === 'employee') {
-    const e = activeSid ? empById.get(activeSid) : undefined;
-    emps = e ? [e] : [];
-  }
+  const { scopeOptions, activeSid, procs, emps } = resolveRosterScope(
+    app,
+    scope,
+    scopeId,
+    brandById,
+    procById,
+    empById,
+  );
 
   const renderEmpRow = (e: Employee) => {
     const allocLabel =
@@ -164,9 +128,14 @@ export function RosterView() {
     return (
       <tr key={e.id}>
         <th className="sticky">
-          <button type="button" className="nm" onClick={() => setScope('employee', e.id)}>
+          <button
+            type="button"
+            className="nm"
+            aria-label={isLead ? `${e.name}, pod lead` : e.name}
+            onClick={() => setScope('employee', e.id)}
+          >
             {e.name}
-            {isLead ? ' ★' : ''}
+            {isLead ? <StarIcon style={{ marginLeft: 4, verticalAlign: '-1px' }} /> : null}
           </button>
           <div className="sub">
             {podById.get(e.podId)?.name ?? ''} · {allocLabel}
@@ -213,7 +182,7 @@ export function RosterView() {
       )}
 
       <div className="bar">
-        <div className="seg" role="tablist" aria-label="Roster scope">
+        <div className="seg" role="tablist" aria-label="Roster scope" data-tour="views">
           {(['company', 'pod', 'brand', 'process', 'employee'] as RosterScope[]).map((s) => (
             <button
               key={s}

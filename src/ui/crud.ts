@@ -1,5 +1,4 @@
-import { cellKey, dateRange } from '@/domain';
-import type { AppState, Calendar, Employee, Leave, Process, Settings, Shift } from '@/domain';
+import type { AppState, Calendar, Employee, Process, Settings, Shift } from '@/domain';
 import { nextEntityId } from './helpers';
 
 export interface PodInput {
@@ -174,49 +173,6 @@ export function removeEmployee(app: AppState, id: string): AppState {
     covers: app.covers.filter((c) => c.employeeId !== id),
     leaves: app.leaves.filter((l) => l.employeeId !== id),
     pods: app.pods.map((p) => (p.leadId === id ? { ...p, leadId: null } : p)),
-    status: 'Draft',
-    publishOverrideConfirmed: false,
-  };
-}
-
-export function upsertHoliday(app: AppState, date: string, name: string): AppState {
-  const holidays = [...app.holidays.filter((h) => h.date !== date), { date, name }];
-  return { ...app, holidays, status: 'Draft', publishOverrideConfirmed: false };
-}
-
-export function removeHoliday(app: AppState, date: string): AppState {
-  return {
-    ...app,
-    holidays: app.holidays.filter((h) => h.date !== date),
-    status: 'Draft',
-    publishOverrideConfirmed: false,
-  };
-}
-
-export function addLeaveRange(
-  app: AppState,
-  employeeId: string,
-  from: string,
-  to: string,
-  type: 'L' | 'CO',
-): AppState {
-  const dates = dateRange(from, to < from ? from : to);
-  const dateSet = new Set(dates);
-  const leaves: Leave[] = [
-    ...app.leaves.filter((l) => !(l.employeeId === employeeId && dateSet.has(l.date))),
-    ...dates.map((date) => ({ employeeId, date, type })),
-  ];
-  const roster = { ...app.roster };
-  for (const d of dates) {
-    roster[cellKey(employeeId, d)] = type;
-  }
-  return {
-    ...app,
-    leaves,
-    roster,
-    covers: app.covers.filter(
-      (c) => !(c.employeeId === employeeId && dateSet.has(c.date) && c.origin === 'auto'),
-    ),
     status: 'Draft',
     publishOverrideConfirmed: false,
   };

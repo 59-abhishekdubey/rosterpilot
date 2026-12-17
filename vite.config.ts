@@ -12,7 +12,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
-    maxWorkers: 2,
-    minWorkers: 1,
+    fileParallelism: false,
   },
 });

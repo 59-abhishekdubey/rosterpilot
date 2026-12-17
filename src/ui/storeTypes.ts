@@ -66,8 +66,16 @@ export interface RosterStoreState {
   saveEmployee: (id: string | null, input: EmployeeInput) => string;
   deleteEmployee: (id: string) => void;
   saveHoliday: (date: string, name: string) => void;
+  editHoliday: (oldDate: string | null, date: string, name: string) => void;
   deleteHoliday: (date: string) => void;
   addLeave: (employeeId: string, from: string, to: string, type: 'L' | 'CO') => void;
+  editLeave: (
+    oldEmployeeId: string,
+    oldDate: string,
+    employeeId: string,
+    date: string,
+    type: 'L' | 'CO',
+  ) => void;
   deleteLeave: (employeeId: string, date: string) => void;
   updateSettings: (patch: Partial<Settings>) => void;
 

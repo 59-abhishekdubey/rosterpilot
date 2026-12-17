@@ -2,10 +2,13 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { Issue } from '@/domain';
 import { isAiEnabled } from '@/ai';
 import { buildRosterCsv } from './helpers';
-import type { ViewId } from './store';
 import { useRoster } from './StoreContext';
 import { AiChangeCard, AiIssueExplain } from './components/AiAssistPanel';
+import { APP_TITLE, AppSidebar, VIEW_TITLES } from './components/AppSidebar';
+import { HelpIcon } from './components/Icons';
 import { Modal } from './components/Modal';
+import { Tour, type TourMode } from './components/Tour';
+import { markTourSeen, readTourSeen } from './components/tourSteps';
 import { BrandsView } from './views/BrandsView';
 import { CalendarView } from './views/CalendarView';
 import { ChangesView } from './views/ChangesView';
@@ -16,32 +19,7 @@ import { PodsView } from './views/PodsView';
 import { RosterView } from './views/RosterView';
 import { SettingsView } from './views/SettingsView';
 
-export const APP_TITLE = 'RosterPilot';
-
-const NAV_ITEMS: ({ id: ViewId; label: string } | null)[] = [
-  { id: 'roster', label: 'Roster' },
-  { id: 'coverage', label: 'Coverage' },
-  { id: 'issues', label: 'Issues' },
-  { id: 'changes', label: 'Handle changes' },
-  null,
-  { id: 'employees', label: 'Employees' },
-  { id: 'brands', label: 'Brands & processes' },
-  { id: 'pods', label: 'Pods' },
-  { id: 'calendar', label: 'Holidays & leaves' },
-  { id: 'settings', label: 'Settings & logic' },
-];
-
-const TITLES: Record<ViewId, string> = {
-  roster: 'Roster',
-  coverage: 'Coverage matrix',
-  issues: 'Validation',
-  changes: 'Handle changes',
-  employees: 'Employees',
-  brands: 'Brands & processes',
-  pods: 'Pods',
-  calendar: 'Holidays & leaves',
-  settings: 'Settings & logic',
-};
+export { APP_TITLE };
 
 interface AppProps {
   aiEnabled?: boolean;
@@ -74,10 +52,29 @@ export function App({ aiEnabled, changesAiSlot, renderIssueExtra }: AppProps = {
   const hydrateIndexedDb = useRoster((s) => s.hydrateIndexedDb);
 
   const [overrideConfirmCount, setOverrideConfirmCount] = useState<number | null>(null);
+  const [tourMode, setTourMode] = useState<TourMode | null>(null);
+  const [tourStep, setTourStep] = useState(0);
 
   useEffect(() => {
     void hydrateIndexedDb();
   }, [hydrateIndexedDb]);
+
+  useEffect(() => {
+    if (!readTourSeen()) {
+      setTourMode('welcome');
+    }
+  }, []);
+
+  const closeTour = () => {
+    markTourSeen();
+    setTourMode(null);
+  };
+
+  const startTour = () => {
+    setView('roster');
+    setTourStep(0);
+    setTourMode('step');
+  };
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -110,41 +107,27 @@ export function App({ aiEnabled, changesAiSlot, renderIssueExtra }: AppProps = {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <aside aria-label="Primary navigation">
-        <div className="logo">
-          <b>R</b>
-          <span>{APP_TITLE}</span>
-        </div>
-        {NAV_ITEMS.map((item, idx) =>
-          item === null ? (
-            <div key={`sep-${idx}`} className="sep">
-              Configure
-            </div>
-          ) : (
-            <button
-              key={item.id}
-              type="button"
-              aria-current={view === item.id ? 'page' : undefined}
-              className={`nav${view === item.id ? ' on' : ''}`}
-              onClick={() => setView(item.id)}
-            >
-              {item.label}
-              {item.id === 'issues' && mandatoryCount > 0 && (
-                <span className="n">{mandatoryCount}</span>
-              )}
-            </button>
-          ),
-        )}
-        <div className="foot">
-          <button type="button" className="btn sm" onClick={toggleDarkMode}>
-            {darkMode ? 'Light mode' : 'Dark mode'}
-          </button>
-        </div>
-      </aside>
+      <AppSidebar
+        view={view}
+        mandatoryCount={mandatoryCount}
+        darkMode={darkMode}
+        onSelectView={setView}
+        onStartTour={startTour}
+        onToggleDarkMode={toggleDarkMode}
+      />
 
       <main id="main-content" tabIndex={-1}>
         <header className="top">
-          <h1>{TITLES[view]}</h1>
+          <h1>{VIEW_TITLES[view]}</h1>
+          <button
+            type="button"
+            className="btn sm tour-mob"
+            aria-label="Take tour"
+            title="Take tour"
+            onClick={startTour}
+          >
+            <HelpIcon />
+          </button>
           <input
             type="month"
             aria-label="Roster month"
@@ -169,15 +152,26 @@ export function App({ aiEnabled, changesAiSlot, renderIssueExtra }: AppProps = {
           </button>
           <span className="sp" />
           {canUndo && (
-            <button type="button" className="btn" onClick={undo}>
+            <button type="button" className="btn" data-tour="undo" onClick={undo}>
               Undo
             </button>
           )}
-          <button type="button" className="btn" onClick={downloadCsv}>
-            Export CSV
+          <button
+            type="button"
+            className="btn"
+            data-tour="exports"
+            aria-label="Export CSV"
+            onClick={downloadCsv}
+          >
+            <span className="hide-md">Export </span>CSV
           </button>
-          <button type="button" className="btn" onClick={() => window.print()}>
-            Print / PDF
+          <button
+            type="button"
+            className="btn"
+            aria-label="Print or export PDF"
+            onClick={() => window.print()}
+          >
+            <span className="hide-md">Print / </span>PDF
           </button>
           <button
             type="button"
@@ -237,6 +231,14 @@ export function App({ aiEnabled, changesAiSlot, renderIssueExtra }: AppProps = {
           roster as an Operations Manager override.
         </Modal>
       )}
+
+      <Tour
+        mode={tourMode}
+        stepIndex={tourStep}
+        onStart={startTour}
+        onStepChange={setTourStep}
+        onClose={closeTour}
+      />
 
       {toastMessage && (
         <div className="toast" role="status" aria-live="polite">

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { computeFairnessReport } from '@/engine';
 import { useRoster } from '@/ui/StoreContext';
+import { LockDotIcon } from '../components/Icons';
 import { Modal } from '../components/Modal';
 
 export function SettingsView() {
@@ -144,8 +145,8 @@ export function SettingsView() {
               <b>preferences</b>.
             </li>
             <li>
-              Manual edits are locked (●) and survive regeneration. Approved leaves/comp-offs always
-              win until removed.
+              Manual edits are locked (<LockDotIcon style={{ verticalAlign: 'middle' }} />) and
+              survive regeneration. Approved leaves/comp-offs always win until removed.
             </li>
           </ul>
         </div>

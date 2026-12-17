@@ -3,7 +3,15 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseAppState } from '@/domain';
 import type { AppState } from '@/domain';
-import { applyChange, createHistory, generate, pushHistory, undoHistory, validate } from '@/engine';
+import {
+  applyChange,
+  applyHolidayChange,
+  createHistory,
+  generate,
+  pushHistory,
+  undoHistory,
+  validate,
+} from '@/engine';
 
 function makeChangeState(overrides: Partial<AppState> = {}): AppState {
   return {
@@ -215,5 +223,115 @@ describe('applyChange and undo stack', () => {
     const undone = undoHistory(history1);
     expect(JSON.stringify(undone.present)).toBe(initialJson);
     expect(validate(undone.present).filter((i) => i.severity === 'mandatory')).toEqual([]);
+  });
+
+  it('applyHolidayChange updates PH/W cells on old/new holiday dates and returns new/resolved issue diffs', () => {
+    const sample = parseAppState(
+      JSON.parse(readFileSync(join(process.cwd(), 'data/sample-2027-01.json'), 'utf8')),
+    );
+    const initial = generate(sample, 11);
+    const history0 = createHistory(initial);
+
+    // Move Republic Day (2027-01-26) -> 2027-01-20: old date reverts PH -> W for non-WO staff, new date becomes PH
+    const changed = applyHolidayChange(initial, '2027-01-26', {
+      date: '2027-01-20',
+      name: 'Midweek Festival',
+    });
+    expect(changed.affectedDates).toEqual(['2027-01-26', '2027-01-20']);
+    expect(changed.next.holidays.some((h) => h.date === '2027-01-26')).toBe(false);
+    expect(
+      changed.next.holidays.some((h) => h.date === '2027-01-20' && h.name === 'Midweek Festival'),
+    ).toBe(true);
+    expect(changed.next.roster['E15|2027-01-20']).toBe('PH');
+    expect(changed.next.roster['E15|2027-01-26']).toBe('W');
+
+    // Add a new holiday and then remove it cleanly
+    const added = applyHolidayChange(initial, null, {
+      date: '2027-01-18',
+      name: 'State Day',
+    });
+    expect(added.next.roster['E15|2027-01-18']).toBe('PH');
+    const removed = applyHolidayChange(added.next, '2027-01-18', null);
+    expect(removed.next.roster['E15|2027-01-18']).toBe('W');
+
+    // Out-of-month holiday edits must update holidays[] without writing out-of-month roster keys
+    const outMonth = applyHolidayChange(initial, null, {
+      date: '2027-02-15',
+      name: 'Feb Holiday',
+    });
+    expect(outMonth.affectedDates).toEqual([]);
+    expect(outMonth.next.roster['E15|2027-02-15']).toBeUndefined();
+    expect(outMonth.next.holidays.some((h) => h.date === '2027-02-15')).toBe(true);
+
+    const undone = undoHistory(pushHistory(history0, changed.next));
+    expect(JSON.stringify(undone.present)).toBe(JSON.stringify(initial));
+  });
+
+  it('applyHolidayChange preserves locked cells, leaves, placed WOs, and prunes closed-process auto covers', () => {
+    const base = makeChangeState({
+      processes: [
+        {
+          id: 'P01',
+          brandId: 'B01',
+          name: 'CS365',
+          calendar: { days: [0, 1, 2, 3, 4, 5, 6], phOff: false },
+          minStaff: 1,
+          dayMin: {},
+          dateMin: {},
+          shift: 'Day',
+        },
+        {
+          id: 'P02',
+          brandId: 'B01',
+          name: 'RetentionPH',
+          calendar: { days: [0, 1, 2, 3, 4, 5, 6], phOff: true },
+          minStaff: 1,
+          dayMin: {},
+          dateMin: {},
+          shift: 'Day',
+        },
+      ],
+      employees: [
+        {
+          id: 'E01',
+          name: 'Locked And Mixed',
+          podId: 'POD1',
+          weeklyOffs: 1,
+          preferredOffDays: [],
+          allocations: ['P01'],
+        },
+        {
+          id: 'E02',
+          name: 'On Leave',
+          podId: 'POD1',
+          weeklyOffs: 1,
+          preferredOffDays: [],
+          allocations: ['P02'],
+        },
+        {
+          id: 'E03',
+          name: 'PH Off Emp',
+          podId: 'POD1',
+          weeklyOffs: 1,
+          preferredOffDays: [],
+          allocations: ['P02'],
+        },
+      ],
+      roster: {
+        'E01|2027-01-12': 'W',
+        'E02|2027-01-12': 'L',
+        'E03|2027-01-12': 'WO',
+      },
+      locked: { 'E03|2027-01-12': true },
+      leaves: [{ employeeId: 'E02', date: '2027-01-12', type: 'L' }],
+      covers: [{ date: '2027-01-12', processId: 'P02', employeeId: 'E01', origin: 'auto' }],
+    });
+
+    const res = applyHolidayChange(base, null, { date: '2027-01-12', name: 'Special Close' });
+    expect(res.next.roster['E01|2027-01-12']).toBe('W');
+    expect(res.next.roster['E02|2027-01-12']).toBe('L');
+    expect(res.next.roster['E03|2027-01-12']).toBe('WO');
+    // E01 remained 'W' due to P01 (phOff: false), yet auto cover on closed P02 (phOff: true) must be pruned
+    expect(res.next.covers).toEqual([]);
   });
 });

@@ -2,6 +2,7 @@ import type { MouseEventHandler, ReactNode } from 'react';
 import { dowOf } from '@/domain';
 import type { Holiday } from '@/domain';
 import { DOW_SHORT, formatShortDate } from '../helpers';
+import { LockDotIcon } from './Icons';
 
 interface GridProps {
   days: readonly string[];
@@ -15,7 +16,7 @@ export function RosterGrid({ days, holidays, topRows, onBodyClick, children }: G
   const holidayMap = new Map(holidays.map((h) => [h.date, h.name]));
 
   return (
-    <div className="gw">
+    <div className="gw" data-tour="roster-grid">
       <table className="g">
         <thead>
           <tr>
@@ -70,7 +71,9 @@ export function GridLegend() {
       <span>
         <span className="c gap">0/1</span>Gap
       </span>
-      <span>● manual edit</span>
+      <span>
+        <LockDotIcon /> manual edit
+      </span>
     </div>
   );
 }

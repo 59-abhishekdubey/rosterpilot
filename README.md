@@ -65,7 +65,7 @@ flowchart LR
 
 ## Sample Data & Scheduling Assumptions
 
-- **Sample dataset:** 34 employees across 4 operational pods (each pod linked to an employee pod lead), 27 brands (`22` single-resource / dedicated-employee brands ≈ 81.5%, `5` multi-employee brands with both split-process and shared-process allocations), 52 processes (`CS`, `ACC`, `NDR`, `Retention`), `14` 365-day processes, `26` daily-except-PH processes, `12` Sun+PH-off processes, and `2` processes with `minStaff > 1`.
+- **Sample dataset:** 34 employees across 4 operational pods (each pod linked to an employee pod lead), 27 brands (`22` single-resource / dedicated-employee brands ≈ 81.5%, `5` multi-employee brands with both split-process and shared-process allocations, and `2` cross-brand employees `E33`/`E34` spanning two brands each), 52 processes (`CS`, `ACC`, `NDR`, `Retention`), `14` 365-day processes, `26` daily-except-PH processes, `12` Sun+PH-off processes, and `2` processes with `minStaff > 1`.
 - **Mon–Sun weeks:** Weekly-off quotas prorate cleanly across partial boundary weeks via `round(days × weeklyOffs ÷ 7)`.
 - **Derived daily work:** An employee defaults to `W` if any allocated process operates that day, `PH` if all allocated processes skip the public holiday, or `WO` if none operate.
 - **Comp-off (`CO`) vs Weekly-off (`WO`):** Working on a public holiday (`phOff = false`) earns displayable comp-off credit; approved `L` and `CO` leaves are immutable (winning even over manual locks until removed via `RemoveLeave`), and `CO` does not consume the weekly `WO` quota.

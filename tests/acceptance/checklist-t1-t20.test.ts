@@ -3,6 +3,7 @@ import { cellKey, daysOf, dowOf, parseAppState } from '@/domain';
 import type { AppState } from '@/domain';
 import {
   applyChange,
+  dailyLoad,
   generate,
   optimise,
   prepareNextMonth,
@@ -283,4 +284,62 @@ describe('Assessment Checklist Scenarios (T1-T20)', () => {
     expect(daysOf('2028-02')).toHaveLength(29);
     expect(genLeap.roster[cellKey('E01', '2028-02-29')]).toBeDefined();
   });
+
+  it('A15 & T8 (sample-2027-01): sample has a multi-brand employee whose leave ripples gaps to both brands before backups', () => {
+    const sample = baseSample();
+    const procById = new Map(sample.processes.map((p) => [p.id, p]));
+
+    const singleBrandCount = sample.brands.filter((b) => {
+      const pids = new Set(sample.processes.filter((p) => p.brandId === b.id).map((p) => p.id));
+      const emps = sample.employees.filter((e) => e.allocations.some((pid) => pids.has(pid)));
+      return emps.length === 1;
+    }).length;
+    expect(singleBrandCount).toBeGreaterThanOrEqual(21);
+
+    const multiBrandEmps = sample.employees.filter((e) => {
+      const brandSet = new Set(
+        e.allocations.map((pid) => procById.get(pid)?.brandId).filter(Boolean),
+      );
+      return brandSet.size >= 2;
+    });
+    expect(multiBrandEmps.length).toBeGreaterThanOrEqual(1);
+
+    const target = multiBrandEmps[0]!;
+    const gen = optimise(generate(sample, 11), 11);
+    expect(validate(gen).filter((i) => i.severity === 'mandatory')).toHaveLength(0);
+
+    for (const emp of gen.employees) {
+      for (const d of daysOf(gen.month)) {
+        if (gen.roster[cellKey(emp.id, d)] === 'W') {
+          expect(dailyLoad(gen, emp, d, procById)).toBeLessThanOrEqual(gen.settings.maxLoad);
+        }
+      }
+    }
+
+    const leaveDate = daysOf(gen.month).find((d) => {
+      if (gen.roster[cellKey(target.id, d)] !== 'W') return false;
+      const activeBrands = new Set(
+        target.allocations
+          .map((pid) => procById.get(pid)!)
+          .filter((p) => requirement(p, d, gen.holidays) > 0)
+          .map((p) => p.brandId),
+      );
+      return activeBrands.size >= 2;
+    })!;
+    expect(leaveDate).toBeDefined();
+
+    const change = applyChange(gen, {
+      kind: 'AddLeave',
+      employeeId: target.id,
+      date: leaveDate,
+      type: 'L',
+    });
+    const gapBrands = new Set(
+      change.newIssues
+        .filter((i) => i.category === 'Coverage')
+        .map((i) => procById.get(i.processId ?? '')?.brandId)
+        .filter(Boolean),
+    );
+    expect(gapBrands.size).toBeGreaterThanOrEqual(2);
+  }, 15_000);
 });

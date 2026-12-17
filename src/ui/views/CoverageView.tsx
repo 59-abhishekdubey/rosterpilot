@@ -7,6 +7,7 @@ import { CoverageCell } from '../components/Cell';
 import { CellPopover, type CellPopTarget } from '../components/CellPopover';
 import { FixPanel } from '../components/FixPanel';
 import { RosterGrid } from '../components/Grid';
+import { CheckIcon } from '../components/Icons';
 import { Modal } from '../components/Modal';
 
 export function CoverageView() {
@@ -72,8 +73,13 @@ export function CoverageView() {
         }).length;
         return (
           <td key={d} className={dow === 0 || dow === 6 ? 'wkd' : ''}>
-            <div className={`c ${count > 0 ? 'gap' : 'ok'}`} style={{ cursor: 'default' }}>
-              {count > 0 ? count : '✓'}
+            <div
+              className={`c ${count > 0 ? 'gap' : 'ok'}`}
+              role={count === 0 ? 'img' : undefined}
+              aria-label={count === 0 ? 'No gaps' : `${count} gap${count > 1 ? 's' : ''}`}
+              style={{ cursor: 'default' }}
+            >
+              {count > 0 ? count : <CheckIcon />}
             </div>
           </td>
         );
