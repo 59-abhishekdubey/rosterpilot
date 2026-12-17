@@ -266,6 +266,16 @@ async function main() {
       mobileTourVisible: getComputedStyle(document.querySelector('.tour-mob')).display !== 'none',
     }))()`);
     const dark375 = await capture('375-dark');
+    for (const v of ['calendar', 'settings']) {
+      await evalJs(`document.querySelector('button[data-tour="${'${v}'}"]')?.click()`);
+      await waitTick();
+      const viewOverflow = await evalJs(`document.documentElement.scrollWidth > window.innerWidth`);
+      if (viewOverflow) {
+        throw new Error(`Horizontal document overflow at 375px on view: ${'${v}'}`);
+      }
+    }
+    await evalJs(`document.querySelector('button[data-tour="coverage"]')?.parentElement?.querySelector('button')?.click()`);
+    await waitTick();
     await setViewport(1280, 800);
     await evalJs(`document.querySelector('button[aria-label="Take tour"]')?.click()`);
     await new Promise((r) => setTimeout(r, 180));

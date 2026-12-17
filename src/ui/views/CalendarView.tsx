@@ -79,7 +79,10 @@ export function CalendarView() {
         </div>
       )}
 
-      <div className="cols" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))' }}>
+      <div
+        className="cols"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))' }}
+      >
         <div className="card flush">
           <div className="fxh" style={{ padding: '12px 16px 0' }}>
             <h3 style={{ margin: 0 }}>Public holidays</h3>

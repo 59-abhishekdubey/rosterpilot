@@ -28,7 +28,10 @@ export function SettingsView() {
 
   return (
     <>
-      <div className="cols" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))' }}>
+      <div
+        className="cols"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))' }}
+      >
         <div className="card">
           <h3>Scheduling parameters</h3>
           <div className="f" style={{ margin: '8px 0' }}>
