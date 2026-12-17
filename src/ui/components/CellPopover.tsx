@@ -4,6 +4,7 @@ import type { Status } from '@/domain';
 import { requirement, workersOn } from '@/engine';
 import { formatShortDate, STATUS_LABELS } from '../helpers';
 import { useRoster } from '@/ui/StoreContext';
+import { CheckIcon } from './Icons';
 import { Popover } from './Popover';
 
 export type CellPopTarget =
@@ -84,7 +85,7 @@ export function CellPopover({ target, onClose, onOpenFix }: CellPopoverProps) {
                 />{' '}
                 {STATUS_LABELS[x]}
               </span>
-              {x === st ? '✓' : ''}
+              {x === st ? <CheckIcon /> : null}
             </button>
           );
         })}

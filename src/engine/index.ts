@@ -12,7 +12,9 @@ export { computeCarryOverStreaks, generate, prepareNextMonth } from './generate'
 export { validate } from './validate';
 export { findSwapOptions, suggestFixes, type SwapOption } from './suggest';
 export {
+  applyBatchChanges,
   applyChange,
+  applyHolidayChange,
   createHistory,
   pushHistory,
   redoHistory,

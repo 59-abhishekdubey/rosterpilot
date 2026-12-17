@@ -1,6 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import { useStore } from 'zustand';
-import type { AppState, Issue } from '@/domain';
+import { dateRange, type AppState } from '@/domain';
+import { buildLeaveEditOps, runHolidayUpdate, runOperationsBatch } from './storeHelpers';
 import {
   applyChange,
   createHistory,
@@ -13,16 +14,13 @@ import {
   validate,
 } from '@/engine';
 import {
-  addLeaveRange,
   removeBrand,
   removeEmployee,
-  removeHoliday,
   removePod,
   removeProcess,
   updateSettingsState,
   upsertBrand,
   upsertEmployee,
-  upsertHoliday,
   upsertPod,
   upsertProcess,
 } from './crud';
@@ -152,27 +150,10 @@ export function createRosterStore(initialApp?: AppState) {
       },
 
       applyOps: (ops, title) => {
-        const before = get().app;
-        let current = before;
-        const affected = new Set<string>();
-        const allNew: Issue[] = [];
-        const allResolved: Issue[] = [];
-        for (const op of ops) {
-          const res = applyChange(current, op);
-          current = res.next;
-          res.affectedDates.forEach((d) => affected.add(d));
-          allNew.push(...res.newIssues);
-          allResolved.push(...res.resolved);
-        }
-        commitApp(current, true, false);
-        const impact: ImpactSummary = {
-          title,
-          newIssues: allNew,
-          resolved: allResolved,
-          affectedDates: Array.from(affected),
-        };
+        const { next, impact } = runOperationsBatch(get().app, ops, title);
+        commitApp(next, true, false);
         set({ impact });
-        return { newIssues: allNew, resolved: allResolved };
+        return { newIssues: impact.newIssues, resolved: impact.resolved };
       },
 
       undo: () => {
@@ -252,20 +233,40 @@ export function createRosterStore(initialApp?: AppState) {
         commitApp(removeEmployee(get().app, id), true, true);
         get().showToast('Employee removed');
       },
-      saveHoliday: (date, name) => {
-        commitApp(upsertHoliday(get().app, date, name), true, true);
-        get().showToast('Holiday added — regenerate to re-plan');
+      saveHoliday: (date, name) => get().editHoliday(null, date, name),
+      editHoliday: (oldDate, date, name) => {
+        const { next, impact, toast } = runHolidayUpdate(get().app, oldDate, { date, name });
+        commitApp(next, true, false);
+        set({ impact });
+        get().showToast(toast);
       },
       deleteHoliday: (date) => {
-        commitApp(removeHoliday(get().app, date), true, true);
-        get().showToast('Holiday removed');
+        const { next, impact, toast } = runHolidayUpdate(get().app, date, null);
+        commitApp(next, true, false);
+        set({ impact });
+        get().showToast(toast);
       },
       addLeave: (employeeId, from, to, type) => {
-        commitApp(addLeaveRange(get().app, employeeId, from, to, type), true, true);
+        const dates = dateRange(from, to < from ? from : to);
+        const empName = get().app.employees.find((e) => e.id === employeeId)?.name ?? employeeId;
+        get().applyOps(
+          dates.map((date) => ({ kind: 'AddLeave', employeeId, date, type })),
+          `${empName} · ${type === 'CO' ? 'Comp-off' : 'Leave'} ${from}`,
+        );
         get().showToast('Leave added');
       },
+      editLeave: (oldEmployeeId, oldDate, employeeId, date, type) => {
+        const empName = get().app.employees.find((e) => e.id === employeeId)?.name ?? employeeId;
+        const ops = buildLeaveEditOps(oldEmployeeId, oldDate, employeeId, date, type);
+        get().applyOps(ops, `${empName} · ${type === 'CO' ? 'Comp-off' : 'Leave'} ${date}`);
+        get().showToast('Leave updated');
+      },
       deleteLeave: (employeeId, date) => {
-        get().applyOp({ kind: 'RemoveLeave', employeeId, date });
+        const empName = get().app.employees.find((e) => e.id === employeeId)?.name ?? employeeId;
+        get().applyOp(
+          { kind: 'RemoveLeave', employeeId, date },
+          `Leave removed · ${empName} ${date}`,
+        );
         get().showToast('Leave removed');
       },
       updateSettings: (patch) => {

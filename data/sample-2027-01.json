@@ -1298,8 +1298,7 @@
    "weeklyOffs": 1,
    "prefOff": [],
    "assign": [
-    "P04",
-    "P05"
+    "P04"
    ]
   },
   {
@@ -1361,8 +1360,7 @@
    "weeklyOffs": 1,
    "prefOff": [],
    "assign": [
-    "P11",
-    "P12"
+    "P11"
    ]
   },
   {
@@ -1618,6 +1616,7 @@
     2
    ],
    "assign": [
+    "P12",
     "P51"
    ]
   },
@@ -1628,6 +1627,7 @@
    "weeklyOffs": 1,
    "prefOff": [],
    "assign": [
+    "P05",
     "P52"
    ]
   }

@@ -1,40 +1,98 @@
 import { useState } from 'react';
+import type { Holiday, Leave } from '@/domain';
 import { formatMonthLabel, formatShortDate, STATUS_LABELS } from '../helpers';
 import { useRoster } from '@/ui/StoreContext';
-import { Modal } from '../components/Modal';
+import { HolidayFormModal, LeaveFormModal } from '../components/CalendarModals';
+import { CloseIcon } from '../components/Icons';
 
 export function CalendarView() {
   const app = useRoster((s) => s.app);
-  const saveHoliday = useRoster((s) => s.saveHoliday);
+  const impact = useRoster((s) => s.impact);
+  const canUndo = useRoster((s) => s.canUndo);
+  const editHoliday = useRoster((s) => s.editHoliday);
   const deleteHoliday = useRoster((s) => s.deleteHoliday);
   const addLeave = useRoster((s) => s.addLeave);
+  const editLeave = useRoster((s) => s.editLeave);
   const deleteLeave = useRoster((s) => s.deleteLeave);
+  const undo = useRoster((s) => s.undo);
+  const setView = useRoster((s) => s.setView);
   const showToast = useRoster((s) => s.showToast);
 
-  const [holOpen, setHolOpen] = useState(false);
-  const [holDate, setHolDate] = useState(`${app.month}-15`);
-  const [holName, setHolName] = useState('');
-
-  const [leaveOpen, setLeaveOpen] = useState(false);
-  const [lEmp, setLEmp] = useState(app.employees[0]?.id ?? '');
-  const [lFrom, setLFrom] = useState(`${app.month}-10`);
-  const [lTo, setLTo] = useState(`${app.month}-10`);
-  const [lType, setLType] = useState<'L' | 'CO'>('L');
+  const [holEdit, setHolEdit] = useState<Holiday | 'new' | null>(null);
+  const [leaveModal, setLeaveModal] = useState<Leave | 'new' | null>(null);
 
   const empById = new Map(app.employees.map((e) => [e.id, e]));
+  const procById = new Map(app.processes.map((p) => [p.id, p]));
+  const brandById = new Map(app.brands.map((b) => [b.id, b]));
   const holidays = [...app.holidays].sort((a, b) => a.date.localeCompare(b.date));
   const leaves = app.leaves
     .filter((l) => l.date.startsWith(app.month))
     .sort((a, b) => a.date.localeCompare(b.date) || a.employeeId.localeCompare(b.employeeId));
 
+  const openHolidayModal = (target: Holiday | 'new') => setHolEdit(target);
+  const openLeaveModal = (target: Leave | 'new') => setLeaveModal(target);
+
+  const newGapCount = impact
+    ? impact.newIssues
+        .filter((i) => i.category === 'Coverage')
+        .reduce((sum, i) => sum + (i.dates?.length ?? 0), 0)
+    : 0;
+
   return (
     <>
-      <div className="cols" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))' }}>
+      {impact && (
+        <div className="imp">
+          <div className="iph">
+            <b>Impact: {impact.title}</b>
+            {newGapCount > 0 ? (
+              <span className="tag er">
+                {newGapCount} gap{newGapCount > 1 ? 's' : ''} introduced
+              </span>
+            ) : (
+              <span className="tag okt">No new coverage gaps</span>
+            )}
+            {impact.resolved.length > 0 && (
+              <span className="tag okt">{impact.resolved.length} resolved</span>
+            )}
+            <span className="sp" />
+            {newGapCount > 0 && (
+              <button type="button" className="btn sm" onClick={() => setView('changes')}>
+                View fixes
+              </button>
+            )}
+            {canUndo && (
+              <button type="button" className="btn sm" onClick={undo}>
+                Undo
+              </button>
+            )}
+          </div>
+          {impact.newIssues.map((iss, idx) => {
+            const proc = iss.processId ? procById.get(iss.processId) : undefined;
+            const brandName = proc ? (brandById.get(proc.brandId)?.name ?? '') : '';
+            return (
+              <div key={`${iss.id}-${idx}`} className="sub" style={{ marginTop: 4 }}>
+                {brandName ? `${brandName} · ${proc?.name ?? ''} — ` : ''}
+                {iss.title}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div
+        className="cols"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))' }}
+      >
         <div className="card flush">
           <div className="fxh" style={{ padding: '12px 16px 0' }}>
             <h3 style={{ margin: 0 }}>Public holidays</h3>
             <span className="sp" />
-            <button type="button" className="btn sm pri" onClick={() => setHolOpen(true)}>
+            <button
+              type="button"
+              className="btn sm pri"
+              aria-label="Add public holiday"
+              onClick={() => openHolidayModal('new')}
+            >
               Add
             </button>
           </div>
@@ -46,14 +104,22 @@ export function CalendarView() {
                     {formatShortDate(h.date)} {h.date.slice(0, 4)}
                   </td>
                   <td>{h.name}</td>
-                  <td className="r">
+                  <td className="r" style={{ whiteSpace: 'nowrap' }}>
+                    <button
+                      type="button"
+                      className="btn sm ghost"
+                      aria-label={`Edit ${h.name}`}
+                      onClick={() => openHolidayModal(h)}
+                    >
+                      Edit
+                    </button>{' '}
                     <button
                       type="button"
                       className="btn sm ghost danger"
                       aria-label={`Remove ${h.name}`}
                       onClick={() => deleteHoliday(h.date)}
                     >
-                      ✕
+                      <CloseIcon />
                     </button>
                   </td>
                 </tr>
@@ -66,7 +132,12 @@ export function CalendarView() {
           <div className="fxh" style={{ padding: '12px 16px 0' }}>
             <h3 style={{ margin: 0 }}>Leaves &amp; comp-offs · {formatMonthLabel(app.month)}</h3>
             <span className="sp" />
-            <button type="button" className="btn sm pri" onClick={() => setLeaveOpen(true)}>
+            <button
+              type="button"
+              className="btn sm pri"
+              aria-label="Add leave or comp-off"
+              onClick={() => openLeaveModal('new')}
+            >
               Add
             </button>
           </div>
@@ -86,14 +157,22 @@ export function CalendarView() {
                         {STATUS_LABELS[l.type]}
                       </span>
                     </td>
-                    <td className="r">
+                    <td className="r" style={{ whiteSpace: 'nowrap' }}>
+                      <button
+                        type="button"
+                        className="btn sm ghost"
+                        aria-label={`Edit leave ${l.employeeId} ${l.date}`}
+                        onClick={() => openLeaveModal(l)}
+                      >
+                        Edit
+                      </button>{' '}
                       <button
                         type="button"
                         className="btn sm ghost danger"
                         aria-label={`Remove leave ${l.employeeId} ${l.date}`}
                         onClick={() => deleteLeave(l.employeeId, l.date)}
                       >
-                        ✕
+                        <CloseIcon />
                       </button>
                     </td>
                   </tr>
@@ -104,128 +183,30 @@ export function CalendarView() {
         </div>
       </div>
 
-      {holOpen && (
-        <Modal
-          title="Add public holiday"
-          onClose={() => setHolOpen(false)}
-          footer={
-            <>
-              <button type="button" className="btn" onClick={() => setHolOpen(false)}>
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="btn pri"
-                onClick={() => {
-                  if (!holDate) {
-                    showToast('Pick a date');
-                    return;
-                  }
-                  saveHoliday(holDate, holName.trim() || 'Holiday');
-                  setHolOpen(false);
-                }}
-              >
-                Save
-              </button>
-            </>
-          }
-        >
-          <div className="f">
-            <label className="l" htmlFor="hol-d">
-              Date
-            </label>
-            <input
-              id="hol-d"
-              type="date"
-              value={holDate}
-              onChange={(ev) => setHolDate(ev.target.value)}
-            />
-          </div>
-          <div className="f">
-            <label className="l" htmlFor="hol-n">
-              Name
-            </label>
-            <input id="hol-n" value={holName} onChange={(ev) => setHolName(ev.target.value)} />
-          </div>
-        </Modal>
+      {holEdit !== null && (
+        <HolidayFormModal
+          key={holEdit === 'new' ? 'hol-new' : `hol-${holEdit.date}`}
+          target={holEdit}
+          defaultMonth={app.month}
+          onClose={() => setHolEdit(null)}
+          onSave={editHoliday}
+          onError={showToast}
+        />
       )}
 
-      {leaveOpen && (
-        <Modal
-          title="Add leave / comp-off"
-          onClose={() => setLeaveOpen(false)}
-          footer={
-            <>
-              <button type="button" className="btn" onClick={() => setLeaveOpen(false)}>
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="btn pri"
-                onClick={() => {
-                  if (!lFrom) {
-                    showToast('Pick dates');
-                    return;
-                  }
-                  addLeave(lEmp || (app.employees[0]?.id ?? ''), lFrom, lTo || lFrom, lType);
-                  setLeaveOpen(false);
-                }}
-              >
-                Save
-              </button>
-            </>
+      {leaveModal !== null && (
+        <LeaveFormModal
+          key={
+            leaveModal === 'new' ? 'leave-new' : `leave-${leaveModal.employeeId}-${leaveModal.date}`
           }
-        >
-          <div className="f">
-            <label className="l" htmlFor="lv-emp">
-              Employee
-            </label>
-            <select id="lv-emp" value={lEmp} onChange={(ev) => setLEmp(ev.target.value)}>
-              {app.employees.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="row2">
-            <div className="f">
-              <label className="l" htmlFor="lv-from">
-                From
-              </label>
-              <input
-                id="lv-from"
-                type="date"
-                value={lFrom}
-                onChange={(ev) => setLFrom(ev.target.value)}
-              />
-            </div>
-            <div className="f">
-              <label className="l" htmlFor="lv-to">
-                To
-              </label>
-              <input
-                id="lv-to"
-                type="date"
-                value={lTo}
-                onChange={(ev) => setLTo(ev.target.value)}
-              />
-            </div>
-          </div>
-          <div className="f">
-            <label className="l" htmlFor="lv-type">
-              Type
-            </label>
-            <select
-              id="lv-type"
-              value={lType}
-              onChange={(ev) => setLType(ev.target.value as 'L' | 'CO')}
-            >
-              <option value="L">Leave</option>
-              <option value="CO">Comp-off</option>
-            </select>
-          </div>
-        </Modal>
+          target={leaveModal}
+          defaultMonth={app.month}
+          employees={app.employees}
+          onClose={() => setLeaveModal(null)}
+          onAdd={addLeave}
+          onEdit={editLeave}
+          onError={showToast}
+        />
       )}
     </>
   );

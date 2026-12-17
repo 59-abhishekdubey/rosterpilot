@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { computeFairnessReport } from '@/engine';
 import { useRoster } from '@/ui/StoreContext';
+import { LockDotIcon } from '../components/Icons';
 import { Modal } from '../components/Modal';
 
 export function SettingsView() {
@@ -27,7 +28,10 @@ export function SettingsView() {
 
   return (
     <>
-      <div className="cols" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))' }}>
+      <div
+        className="cols"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))' }}
+      >
         <div className="card">
           <h3>Scheduling parameters</h3>
           <div className="f" style={{ margin: '8px 0' }}>
@@ -144,8 +148,8 @@ export function SettingsView() {
               <b>preferences</b>.
             </li>
             <li>
-              Manual edits are locked (●) and survive regeneration. Approved leaves/comp-offs always
-              win until removed.
+              Manual edits are locked (<LockDotIcon style={{ verticalAlign: 'middle' }} />) and
+              survive regeneration. Approved leaves/comp-offs always win until removed.
             </li>
           </ul>
         </div>

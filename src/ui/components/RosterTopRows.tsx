@@ -4,6 +4,7 @@ import { requirement, workersOn } from '@/engine';
 import { calendarLabel } from '../helpers';
 import type { RosterScope } from '../storeTypes';
 import { CoverageCell } from './Cell';
+import { CheckIcon } from './Icons';
 
 interface RosterTopRowsProps {
   scope: RosterScope;
@@ -38,8 +39,13 @@ export function RosterTopRows({
             const gaps = gapsByDay.get(d) ?? 0;
             return (
               <td key={d} className={isWeekendByDay[idx] ? 'wkd' : ''}>
-                <div className={`c ${gaps > 0 ? 'gap' : 'ok'}`} style={{ cursor: 'default' }}>
-                  {gaps > 0 ? gaps : '✓'}
+                <div
+                  className={`c ${gaps > 0 ? 'gap' : 'ok'}`}
+                  role={gaps === 0 ? 'img' : undefined}
+                  aria-label={gaps === 0 ? 'No gaps' : `${gaps} gap${gaps > 1 ? 's' : ''}`}
+                  style={{ cursor: 'default' }}
+                >
+                  {gaps > 0 ? gaps : <CheckIcon />}
                 </div>
               </td>
             );
